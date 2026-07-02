@@ -5,8 +5,11 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: ResetRegression.RestoresLoadOrderCounter
 // Source: tests/ts_regressions.cpp:208-220
-// Assertion Count: 1
+// Assertion Count: 2
 // NOTE: nOrder field not exposed in safe binding; translated as functional check
+// Translated from gtest: ResetRegression.RestoresLoadOrderCounter
+// Source: tests/ts_regressions.cpp
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_regressions_resetregression_restoresloadordercounter() -> Result<(), SimpleIniError> {
     // C++ translation

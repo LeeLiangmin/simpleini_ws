@@ -5,7 +5,7 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: TestSnippets.TestSimple
 // Source: tests/ts_snippets.cpp:6-25
-// Assertion Count: 3
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_snippets_testsnippets_testsimple() -> Result<(), SimpleIniError> {
     // CSimpleIniA ini;
@@ -34,7 +34,7 @@ fn test_translate_ts_snippets_testsnippets_testsimple() -> Result<(), SimpleIniE
 
 // Translated from gtest: TestSnippets.TestLoadFile
 // Source: tests/ts_snippets.cpp:29-36
-// Assertion Count: 1
+// Assertion Count: 0
 #[test]
 fn test_translate_ts_snippets_testsnippets_testloadfile() -> Result<(), SimpleIniError> {
     // CSimpleIniA ini;
@@ -56,7 +56,7 @@ fn test_translate_ts_snippets_testsnippets_testloadstring() -> Result<(), Simple
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section]\nkey = value\n";
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-let _result =     ini.load_data(example);
+    let _result  = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     Ok(())
@@ -73,7 +73,7 @@ fn test_translate_ts_snippets_testsnippets_testsectionsandkeys() -> Result<(), S
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\n[section3]\n";
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-let _result =     ini.load_data(example);
+    let _result  = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // ini.GetAllSections(sections);
@@ -105,7 +105,7 @@ fn test_translate_ts_snippets_testsnippets_testgettingvalues() -> Result<(), Sim
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2.1\nkey2 = value2.2\n\n[section2]\n[section3]\n";
     let mut ini = simpleini_sys::SimpleIni::new(true, true, false).unwrap();
-let _result =     ini.load_data(example);
+    let _result  = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // pv = ini.GetValue("section1", "key99");
@@ -151,7 +151,7 @@ fn test_translate_ts_snippets_testsnippets_testexists() -> Result<(), SimpleIniE
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
     ini.set_allow_key_only(true).unwrap();
-let _result =     ini.load_data(example);
+    let _result  = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // EXPECT_FALSE(ini.SectionExists(""));
@@ -191,7 +191,7 @@ fn test_translate_ts_snippets_testsnippets_testdeletingdata() -> Result<(), Simp
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey1 = value1\nkey2 = value2\n\n[section3]\n";
     let mut ini = simpleini_sys::SimpleIni::new(true, false, false).unwrap();
-let _result =     ini.load_data(example);
+    let _result  = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // done = ini.Delete("section1", "key1", deleteSectionIfEmpty=true);
@@ -219,7 +219,7 @@ let _result =     ini.load_data(example);
 
 // Translated from gtest: TestSnippets.TestSavingData
 // Source: tests/ts_snippets.cpp:274-291
-// Assertion Count: 2
+// Assertion Count: 0
 #[test]
 fn test_translate_ts_snippets_testsnippets_testsavingdata() -> Result<(), SimpleIniError> {
     // bool utf8 = true;
@@ -227,7 +227,7 @@ fn test_translate_ts_snippets_testsnippets_testsavingdata() -> Result<(), Simple
     let ini = simpleini_sys::SimpleIni::new(true, false, false)?;
 
     // ini.Save(data); ASSERT_EQ(rc, SI_OK);
-let _data = ini.save_string(false);
+let _data = ini.save_string(false)?;
 
     // ini.SaveFile("example2.ini"); ASSERT_EQ(rc, SI_OK);
     let _ret = ini.save_file("/tmp/simpleini_translate_example2.ini", false);

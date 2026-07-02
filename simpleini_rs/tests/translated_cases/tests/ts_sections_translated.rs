@@ -16,7 +16,7 @@ fn helper_setup() -> Result<SimpleIni, SimpleIniError> {
 fn test_translate_ts_sections_testsections_testgetsectionsize() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n\n[section2]\nkey1 = value1\n\n[empty]\n");
+    let _result  = ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n\n[section2]\nkey1 = value1\n\n[empty]\n");
     assert!(matches!(_result, Ok(_)));
 
     assert_eq!(ini.get_section_size("section1")?, 3);
@@ -34,7 +34,7 @@ fn test_translate_ts_sections_testsections_testgetsectionsizemultikey() -> Resul
     // C++ translation
     let mut ini = helper_setup()?;
     ini.set_multi_key(true).unwrap();
-let _result =     ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\n");
+    let _result  = ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\n");
     assert!(matches!(_result, Ok(_)));
 
     assert_eq!(ini.get_section_size("section")?, 2);
@@ -48,7 +48,7 @@ let _result =     ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 =
 fn test_translate_ts_sections_testsections_testgetsection() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n");
+    let _result  = ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n");
     assert!(matches!(_result, Ok(_)));
 
     let section = ini.get_section("section1")?;
@@ -67,7 +67,7 @@ let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 
 fn test_translate_ts_sections_testsections_testgetsectionmissing() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey=value\n");
+    let _result  = ini.load_data("[section1]\nkey=value\n");
     assert!(matches!(_result, Ok(_)));
 
     let section = ini.get_section("missing")?;
@@ -82,7 +82,7 @@ let _result =     ini.load_data("[section1]\nkey=value\n");
 fn test_translate_ts_sections_testsections_testsectionexists() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey = value\n\n[section2]\n\n[empty]\n");
+    let _result  = ini.load_data("[section1]\nkey = value\n\n[section2]\n\n[empty]\n");
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.section_exists("section1"));
@@ -100,7 +100,7 @@ let _result =     ini.load_data("[section1]\nkey = value\n\n[section2]\n\n[empty
 fn test_translate_ts_sections_testsections_testkeyexists() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\n");
+    let _result  = ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\n");
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.key_exists("section1", "key1"));
@@ -121,7 +121,7 @@ fn test_translate_ts_sections_testsections_testkeyexistsemptysection() -> Result
     // C++ translation
     let mut ini = helper_setup()?;
     ini.set_allow_key_only(true).unwrap();
-let _result =     ini.load_data("key1 = value1\n[section]\nkey2 = value2\n");
+    let _result  = ini.load_data("key1 = value1\n[section]\nkey2 = value2\n");
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.key_exists("", "key1"));
@@ -137,7 +137,7 @@ let _result =     ini.load_data("key1 = value1\n[section]\nkey2 = value2\n");
 fn test_translate_ts_sections_testsections_testgetallsections() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey = value\n\n[section2]\nkey = value\n\n[section3]\n");
+    let _result  = ini.load_data("[section1]\nkey = value\n\n[section2]\nkey = value\n\n[section3]\n");
     assert!(matches!(_result, Ok(_)));
 
     let sections = ini.get_all_sections()?;
@@ -155,7 +155,7 @@ let _result =     ini.load_data("[section1]\nkey = value\n\n[section2]\nkey = va
 fn test_translate_ts_sections_testsections_testgetallkeys() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n");
+    let _result  = ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n");
     assert!(matches!(_result, Ok(_)));
 
     let keys_ret = ini.get_all_keys("section1");
@@ -175,7 +175,7 @@ let _result =     ini.load_data("[section1]\nkey1 = value1\nkey2 = value2\nkey3 
 fn test_translate_ts_sections_testsections_testgetallkeysmissing() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey=value\n");
+    let _result  = ini.load_data("[section1]\nkey=value\n");
     assert!(matches!(_result, Ok(_)));
 
     let key_ret = ini.get_all_keys("missing");
@@ -186,13 +186,13 @@ let _result =     ini.load_data("[section1]\nkey=value\n");
 
 // Translated from gtest: TestSections.TestGetAllKeysMultikey
 // Source: tests/ts_sections.cpp:230-248
-// Assertion Count: 3
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_sections_testsections_testgetallkeysmultikey() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
     ini.set_multi_key(true).unwrap();
-let _result =     ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\nkey2 = value4\n");
+    let _result  = ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\nkey2 = value4\n");
     assert!(matches!(_result, Ok(_)));
 
     let keys = ini.get_all_keys("section")?;
@@ -207,7 +207,7 @@ let _result =     ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 =
 fn test_translate_ts_sections_testsections_testsectionwithkeyonly() -> Result<(), SimpleIniError> {
     let mut ini = helper_setup()?;
     ini.set_allow_key_only(true).unwrap();
-let _result =     ini.load_data("[section]\nkey1\nkey2\nkey3\n");
+    let _result  = ini.load_data("[section]\nkey1\nkey2\nkey3\n");
     assert!(matches!(_result, Ok(_)));
 
     assert_eq!(ini.get_section_size("section")?, 3);
@@ -222,12 +222,12 @@ let _result =     ini.load_data("[section]\nkey1\nkey2\nkey3\n");
 
 // Translated from gtest: TestSections.TestGetSectionMultikey
 // Source: tests/ts_sections.cpp:288-304
-// Assertion Count: 3
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_sections_testsections_testgetsectionmultikey() -> Result<(), SimpleIniError> {
     let mut ini = helper_setup()?;
     ini.set_multi_key(true).unwrap();
-let _result =     ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\n");
+    let _result  = ini.load_data("[section]\nkey1 = value1\nkey1 = value2\nkey2 = value3\n");
     assert!(matches!(_result, Ok(_)));
 
     let section = ini.get_section("section")?;
@@ -258,7 +258,7 @@ fn test_translate_ts_sections_testsections_testemptyini() -> Result<(), SimpleIn
 fn test_translate_ts_sections_testsections_testreset() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = helper_setup()?;
-let _result =     ini.load_data("[section1]\nkey = value\n");
+    let _result  = ini.load_data("[section1]\nkey = value\n");
     assert!(matches!(_result, Ok(_)));
 
     assert!(!ini.is_empty());

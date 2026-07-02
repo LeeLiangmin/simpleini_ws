@@ -1,5 +1,7 @@
 // Smoke tests for SimpleIni safe binding
 use simpleini_sys::SimpleIni;
+#[cfg(feature = "convert-generic")]
+use simpleini_sys::SimpleIniW;
 
 // Smoke source: SimpleIni.h; target: simpleini; path: create/destroy.
 #[test]
@@ -433,6 +435,7 @@ fn test_smoke_ffi4_save_file_fp_roundtrip() {
 // Smoke source: spec-origin SimpleIni.spec.md@ffi-4; target: istream; path: load_data_istream_file success.
 // Expected: loading tests.ini via ifstream returns known value "value1".
 #[test]
+#[cfg(feature = "iostream")]
 fn test_smoke_ffi4_load_data_istream_file() {
     let mut ini = SimpleIni::new(true, false, false).expect("create should succeed");
     ini.load_data_istream_file("../simpleini/tests/tests.ini").expect("load_data_istream_file should succeed");
@@ -443,6 +446,7 @@ fn test_smoke_ffi4_load_data_istream_file() {
 // Smoke source: spec-origin SimpleIni.spec.md@ffi-4; target: ostream; path: save_ostream_file + load roundtrip.
 // Expected: save to temp file via ofstream, reload, verify content.
 #[test]
+#[cfg(feature = "iostream")]
 fn test_smoke_ffi4_save_ostream_file_roundtrip() {
     let mut ini = SimpleIni::new(false, false, false).expect("create should succeed");
     ini.set_value("s", Some("k"), Some("v")).expect("set_value should succeed");
@@ -485,3 +489,24 @@ fn test_smoke_translate_ts_snippets_set_value_null() {
     ini.set_value("section1", None, None).expect("set_value with nullptr key/value should succeed");
     assert!(ini.section_exists("section1"), "section1 should exist after SetValue with nullptr");
 }
+
+// Smoke source: convert-generic; target: SimpleIniW; path: basic create/load/get_value.
+#[test]
+#[cfg(feature = "convert-generic")]
+fn test_smoke_w_create_load_get_value() {
+    let mut ini = SimpleIniW::new(true, false, false).expect("create W should succeed");
+    ini.load_data("[section1]\nkey1=value1\n").expect("load_data W should succeed");
+    let (val, _) = ini.get_value("section1", "key1").expect("get_value should return Some");
+    assert_eq!(val, "value1");
+}
+
+// Smoke: SimpleIniW with Unicode section/key names.
+#[test]
+#[cfg(feature = "convert-generic")]
+fn test_smoke_w_unicode_section_key() {
+    let mut ini = SimpleIniW::new(true, false, false).expect("create W should succeed");
+    ini.load_data("[\u{30c6}\u{30b9}\u{30c8}2]\n\u{30c6}\u{30b9}\u{30c8}=\u{30c6}\u{30b9}\u{30c8}2\n").expect("load_data W should succeed");
+    let (val, _) = ini.get_value("\u{30c6}\u{30b9}\u{30c8}2", "\u{30c6}\u{30b9}\u{30c8}").expect("get_value should return Some");
+    assert_eq!(val, "\u{30c6}\u{30b9}\u{30c8}2");
+}
+

@@ -129,6 +129,18 @@ simpleini_status_t simpleini_load_file_fp(simpleini_t* handle, FILE* fp);
 // Mirrors CSimpleIniA::SaveFile(FILE*, bool).
 simpleini_status_t simpleini_save_file_fp(const simpleini_t* handle, FILE* fp, int add_signature);
 
+// OutputWriter callback. The shim creates a CSimpleIniA::OutputWriter subclass
+// that forwards Write(const char*) to this callback.
+typedef void (*simpleini_write_cb_t)(const char* data, void* user_data);
+
+// Save via OutputWriter using a C callback. The callback receives each chunk
+// as a NUL-terminated string. Mirrors CSimpleIniA::Save(OutputWriter&, bool).
+simpleini_status_t simpleini_save_output_writer(const simpleini_t* handle,
+                                                 simpleini_write_cb_t cb,
+                                                 void* user_data,
+                                                 int add_signature);
+
+#ifdef SI_SUPPORT_IOSTREAMS
 // Load INI data from a std::istream (passed as void* to avoid C++ type in header).
 // Use simpleini_load_data_istream_file() instead when loading from a file path.
 // Mirrors CSimpleIniA::LoadData(std::istream&).
@@ -146,16 +158,12 @@ simpleini_status_t simpleini_save_ostream(const simpleini_t* handle, void* ostre
 // Mirrors CSimpleIniA::Save(std::ostream&, bool) via std::ofstream.
 simpleini_status_t simpleini_save_ostream_file(const simpleini_t* handle, const char* path, int add_signature);
 
-// OutputWriter callback. The shim creates a CSimpleIniA::OutputWriter subclass
-// that forwards Write(const char*) to this callback.
-typedef void (*simpleini_write_cb_t)(const char* data, void* user_data);
-
-// Save via OutputWriter using a C callback. The callback receives each chunk
-// as a NUL-terminated string. Mirrors CSimpleIniA::Save(OutputWriter&, bool).
-simpleini_status_t simpleini_save_output_writer(const simpleini_t* handle,
-                                                 simpleini_write_cb_t cb,
-                                                 void* user_data,
-                                                 int add_signature);
+// Load data through std::istream, then immediately load again.
+// Exercises the NUL-detection path and bCopyStrings=true for istream loads.
+simpleini_status_t simpleini_load_istream_twice(simpleini_t* handle,
+                                                 const char* data1, size_t len1,
+                                                 const char* data2, size_t len2);
+#endif // SI_SUPPORT_IOSTREAMS
 
 // ---- Coverage-targeted shim functions -----------------------------------
 
@@ -170,12 +178,6 @@ simpleini_status_t simpleini_load_data_twice(simpleini_t* handle,
 simpleini_status_t simpleini_load_file_mem(simpleini_t* handle,
                                             const char* data, size_t len);
 
-// Load data through std::istream, then immediately load again.
-// Exercises the NUL-detection path and bCopyStrings=true for istream loads.
-simpleini_status_t simpleini_load_istream_twice(simpleini_t* handle,
-                                                 const char* data1, size_t len1,
-                                                 const char* data2, size_t len2);
-
 // ---- Coverage hooks (controlled failure injection) -----------------------
 
 // Set the number of successful AddEntry calls before the next one is forced
@@ -187,6 +189,40 @@ void simpleini_coverage_set_add_entry_fail_after(int n);
 int  simpleini_coverage_get_add_entry_fail_after(void);
 
 void simpleini_coverage_set_converter_fail_after(int n);
+
+#ifdef SI_CONVERT_GENERIC
+// ---- CSimpleIniW shim (wide-char, case-insensitive) ------------------------
+
+typedef struct simpleini_w_t simpleini_w_t;
+
+simpleini_status_t simpleini_w_create(simpleini_w_t** out,
+                                       int is_utf8, int multi_key, int multi_line);
+void               simpleini_w_destroy(simpleini_w_t* handle);
+simpleini_status_t simpleini_w_load_file(simpleini_w_t* handle, const char* path);
+simpleini_status_t simpleini_w_load_data(simpleini_w_t* handle, const char* data, size_t len);
+
+// Returns a UTF-8 pointer owned by the SimpleIniW object. Do not free.
+const char* simpleini_w_get_value(const simpleini_w_t* handle,
+                                   const char* section, const char* key,
+                                   const char* default_value, int* out_has_multiple);
+
+simpleini_status_t simpleini_w_save_string(const simpleini_w_t* handle,
+                                           char** out_data, size_t* out_len,
+                                           int add_signature);
+
+// ---- SI_UTF8 low-level encoding/decoding ----------------------------------
+
+// Mirrors SI_UTF8::Decode: reads one code point from UTF-8 source.
+// Advances *src on success. Returns 1 on success, 0 on failure.
+int simpleini_utf8_decode(const char** src, const char* end, unsigned int* cp);
+
+// Mirrors SI_UTF8::Encode: writes one code point as UTF-8.
+// Returns number of bytes written (1-4) or -1 on error.
+int simpleini_utf8_encode(unsigned int cp, char* dst, int cap);
+
+// Returns the SI_UTF8::REPLACEMENT character (U+FFFD).
+unsigned int simpleini_utf8_replacement(void);
+#endif // SI_CONVERT_GENERIC
 
 #ifdef __cplusplus
 }

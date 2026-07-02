@@ -14,7 +14,7 @@ fn test_translate_ts_numeric_testnumeric_testgetlongvaluepositive() -> Result<()
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\npositive = 42\nzero = 0\nnegative = -123\n");
+    let _result  = ini.load_data("[numbers]\npositive = 42\nzero = 0\nnegative = -123\n");
     assert!(matches!(_result, Ok(_)));
 
     // long result = ini.GetLongValue("numbers", "positive", 0);
@@ -42,7 +42,7 @@ fn test_translate_ts_numeric_testnumeric_testgetlongvaluehex() -> Result<(), Sim
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\nhex1 = 0xFF\nhex2 = 0x10\nhex3 = 0x12345678\n");
+    let _result  = ini.load_data("[numbers]\nhex1 = 0xFF\nhex2 = 0x10\nhex3 = 0x12345678\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_EQ(result, 0xFF);
@@ -67,7 +67,7 @@ fn test_translate_ts_numeric_testnumeric_testgetlongvalueinvalid() -> Result<(),
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\ntext = hello\nempty = \npartial = 123abc\n");
+    let _result  = ini.load_data("[numbers]\ntext = hello\nempty = \npartial = 123abc\n");
     assert!(matches!(_result, Ok(_)));
 
     // long result = ini.GetLongValue("numbers", "text", 999);
@@ -95,7 +95,7 @@ fn test_translate_ts_numeric_testnumeric_testgetlongvaluemissing() -> Result<(),
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\n");
+    let _result  = ini.load_data("[numbers]\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_EQ(result, 777);
@@ -109,7 +109,7 @@ let _result =     ini.load_data("[numbers]\n");
 
 // Translated from gtest: TestNumeric.TestGetDoubleValue
 // Source: tests/ts_numeric.cpp:136-161
-// Assertion Count: 6
+// Assertion Count: 5
 #[test]
 fn test_translate_ts_numeric_testnumeric_testgetdoublevalue() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -154,7 +154,7 @@ fn test_translate_ts_numeric_testnumeric_testgetdoublevalueinvalid() -> Result<(
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[floats]\ntext = not_a_number\nempty = \n");
+    let _result  = ini.load_data("[floats]\ntext = not_a_number\nempty = \n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_NEAR(result, 99.9, 0.00001);
@@ -181,7 +181,7 @@ fn test_translate_ts_numeric_testnumeric_testmultikeynumeric() -> Result<(), Sim
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\nvalue = 10\nvalue = 20\nvalue = 30\n");
+    let _result  = ini.load_data("[numbers]\nvalue = 10\nvalue = 20\nvalue = 30\n");
     assert!(matches!(_result, Ok(_)));
 
     // long result = ini.GetLongValue("numbers", "value", 0, &hasMultiple);
@@ -209,7 +209,7 @@ fn test_translate_ts_numeric_testnumeric_testnumericwhitespace() -> Result<(), S
 
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[numbers]\npadded =   42   \ntabs =\t123\t\n");
+    let _result  = ini.load_data("[numbers]\npadded =   42   \ntabs =\t123\t\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_EQ(result, 42);
@@ -223,7 +223,7 @@ let _result =     ini.load_data("[numbers]\npadded =   42   \ntabs =\t123\t\n");
 
 // Translated from gtest: TestNumeric.TestNumericRoundtrip
 // Source: tests/ts_numeric.cpp:287-307
-// Assertion Count: 6
+// Assertion Count: 4
 #[test]
 fn test_translate_ts_numeric_testnumeric_testnumericroundtrip() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -240,7 +240,7 @@ fn test_translate_ts_numeric_testnumeric_testnumericroundtrip() -> Result<(), Si
 
     // ini.Save(output);
     // ASSERT_EQ(rc, SI_OK);
-let output = ini.save_string(false);
+    let output  = ini.save_string(false)?;
 
     // CSimpleIniA ini2;
     // ini2.SetUnicode();
@@ -283,7 +283,7 @@ fn test_translate_ts_numeric_testnumeric_testsetlongvalue() -> Result<(), Simple
 
 // Translated from gtest: TestNumeric.TestSetLongValueHex
 // Source: tests/ts_numeric.cpp:110-124
-// Assertion Count: 4
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_numeric_testnumeric_testsetlongvaluehex() -> Result<(), SimpleIniError> {
     // C++ translation
@@ -291,7 +291,7 @@ fn test_translate_ts_numeric_testnumeric_testsetlongvaluehex() -> Result<(), Sim
     ini.set_unicode(true).unwrap();
     let result = ini.set_long_ex_rc("numbers", "hexval", 255, true, false);
     assert_eq!(result?, SimpleIniError::INSERTED);
-let output = ini.save_string(false);
+    let output  = ini.save_string(false)?;
 
     assert!(output.contains("0xff"), "Output should contain hex: {output}");
     assert_eq!(ini.get_long("numbers", "hexval", 0).0, 255);
@@ -352,7 +352,7 @@ fn test_translate_ts_numeric_testnumeric_testsetdoublevalueformats() -> Result<(
 
 // Translated from gtest: TestNumeric.TestSetLongValueForceReplace
 // Source: tests/ts_numeric.cpp:234-253
-// Assertion Count: 4
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_numeric_testnumeric_testsetlongvalueforcereplace() -> Result<(), SimpleIniError> {
     // C++ translation

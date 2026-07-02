@@ -4,10 +4,11 @@
 #include <exception>
 #include <cstring>
 #include <string>
+#ifdef SI_SUPPORT_IOSTREAMS
 #include <iostream>
 #include <fstream>
 #include <sstream>
-#include <cstring>
+#endif
 #include <cstdio>
 
 // Concrete instantiation: case-insensitive, char-based, with MBCS/UTF-8 conversion
@@ -15,6 +16,19 @@ typedef CSimpleIniTempl<char, SI_NoCase<char>, SI_ConvertA<char>> CSimpleIniA;
 
 // Concrete instantiation: case-sensitive, char-based, with MBCS/UTF-8 conversion
 typedef CSimpleIniTempl<char, SI_Case<char>, SI_ConvertA<char>> CSimpleIniCaseA;
+
+#ifdef SI_CONVERT_GENERIC
+// Concrete instantiation: case-insensitive, wide-char, with UTF-8/wchar_t conversion
+typedef CSimpleIniTempl<wchar_t, SI_NoCase<wchar_t>, SI_ConvertW<wchar_t>> CSimpleIniW;
+
+// Opaque handle for CSimpleIniW.
+struct simpleini_w_t {
+    CSimpleIniW ini;
+    mutable std::string cached_value;
+    mutable std::wstring wsection;
+    mutable std::wstring wkey;
+};
+#endif
 
 // ── Coverage hook globals (single definition for extern declarations) ──
 #ifdef SIMPLEINI_COVERAGE
@@ -491,6 +505,7 @@ extern "C" simpleini_status_t simpleini_save_file_fp(const simpleini_t* handle, 
     catch (...) { return translate(); }
 }
 
+#ifdef SI_SUPPORT_IOSTREAMS
 extern "C" simpleini_status_t simpleini_load_data_istream(simpleini_t* handle, void* istream_ptr) {
     if (!handle || !istream_ptr) return SIMPLEINI_FAIL;
     try {
@@ -528,6 +543,7 @@ extern "C" simpleini_status_t simpleini_save_ostream_file(const simpleini_t* han
         return to_status(rc);
     } catch (...) { return translate(); }
 }
+#endif // SI_SUPPORT_IOSTREAMS
 
 // OutputWriter callback trampoline
 namespace {
@@ -588,9 +604,10 @@ extern "C" simpleini_status_t simpleini_load_file_mem(simpleini_t* handle,
     } catch (...) { return translate(); }
 }
 
+#ifdef SI_SUPPORT_IOSTREAMS
 extern "C" simpleini_status_t simpleini_load_istream_twice(simpleini_t* handle,
-                                                            const char* data1, size_t len1,
-                                                            const char* data2, size_t len2) {
+                                                             const char* data1, size_t len1,
+                                                             const char* data2, size_t len2) {
     if (!handle) return SIMPLEINI_FAIL;
     try {
         std::istringstream iss1(std::string(data1, len1));
@@ -601,7 +618,9 @@ extern "C" simpleini_status_t simpleini_load_istream_twice(simpleini_t* handle,
         return to_status(rc);
     } catch (...) { return translate(); }
 }
+#endif // SI_SUPPORT_IOSTREAMS
 
+#ifdef SIMPLEINI_COVERAGE
 // ---- Coverage hook implementations ---------------------------------------
 
 extern "C" void simpleini_coverage_set_add_entry_fail_after(int n) {
@@ -615,3 +634,121 @@ extern "C" int simpleini_coverage_get_add_entry_fail_after(void) {
 extern "C" void simpleini_coverage_set_converter_fail_after(int n) {
     simpleini_coverage::g_converter_fail_after = n;
 }
+#endif // SIMPLEINI_COVERAGE
+
+#ifdef SI_CONVERT_GENERIC
+// ---- CSimpleIniW shim implementations --------------------------------------
+
+namespace {
+// Convert a NUL-terminated UTF-8 string to wchar_t, storing in out_wstr.
+bool utf8_to_wchar(const char* src, std::wstring& out_wstr, bool is_utf8) {
+    if (!src || !*src) { out_wstr.clear(); return true; }
+    SI_ConvertW<wchar_t> conv(is_utf8);
+    const size_t n = conv.SizeFromStore(src, std::strlen(src));
+    if (n == (size_t)-1) return false;
+    out_wstr.resize(n + 1);
+    if (!conv.ConvertFromStore(src, std::strlen(src), &out_wstr[0], n)) return false;
+    out_wstr.resize(n);
+    return true;
+}
+
+// Convert a NUL-terminated wchar_t string to UTF-8, storing in out_utf8.
+bool wchar_to_utf8(const wchar_t* src, std::string& out_utf8, bool is_utf8) {
+    if (!src || !*src) { out_utf8.clear(); return true; }
+    SI_ConvertW<wchar_t> conv(is_utf8);
+    const size_t n = conv.SizeToStore(src);
+    if (n == (size_t)-1) return false;
+    out_utf8.resize(n);
+    if (!conv.ConvertToStore(src, &out_utf8[0], n)) return false;
+    out_utf8.resize(n - 1); // strip NUL
+    return true;
+}
+} // anonymous namespace
+
+extern "C" simpleini_status_t simpleini_w_create(simpleini_w_t** out,
+                                                  int is_utf8, int multi_key, int multi_line) {
+    if (!out) return SIMPLEINI_FAIL;
+    *out = nullptr;
+    try {
+        auto* obj = new simpleini_w_t();
+        obj->ini.SetUnicode(is_utf8 != 0);
+        obj->ini.SetMultiKey(multi_key != 0);
+        obj->ini.SetMultiLine(multi_line != 0);
+        *out = obj;
+        return SIMPLEINI_OK;
+    } catch (...) { return translate(); }
+}
+
+extern "C" void simpleini_w_destroy(simpleini_w_t* handle) { delete handle; }
+
+extern "C" simpleini_status_t simpleini_w_load_file(simpleini_w_t* handle, const char* path) {
+    if (!handle || !path) return SIMPLEINI_FAIL;
+    try { return to_status(handle->ini.LoadFile(path)); }
+    catch (...) { return translate(); }
+}
+
+extern "C" simpleini_status_t simpleini_w_load_data(simpleini_w_t* handle,
+                                                     const char* data, size_t len) {
+    if (!handle || !data) return SIMPLEINI_FAIL;
+    try { return to_status(handle->ini.LoadData(data, len)); }
+    catch (...) { return translate(); }
+}
+
+extern "C" const char* simpleini_w_get_value(const simpleini_w_t* handle,
+                                              const char* section, const char* key,
+                                              const char* default_value, int* out_has_multiple) {
+    if (!handle) return default_value;
+    try {
+        const bool is_utf8 = handle->ini.IsUnicode();
+        if (!utf8_to_wchar(section, handle->wsection, is_utf8)) return default_value;
+        if (!utf8_to_wchar(key, handle->wkey, is_utf8)) return default_value;
+
+        bool tmp = false;
+        const wchar_t* val = handle->ini.GetValue(
+            handle->wsection.c_str(), handle->wkey.c_str(), nullptr, &tmp);
+        if (out_has_multiple) *out_has_multiple = tmp ? 1 : 0;
+
+        if (!val) return default_value;
+        if (!wchar_to_utf8(val, handle->cached_value, is_utf8)) return default_value;
+        return handle->cached_value.c_str();
+    } catch (...) { return default_value; }
+}
+
+extern "C" simpleini_status_t simpleini_w_save_string(const simpleini_w_t* handle,
+                                                       char** out_data, size_t* out_len,
+                                                       int add_signature) {
+    if (!handle || !out_data || !out_len) return SIMPLEINI_FAIL;
+    *out_data = nullptr;
+    *out_len = 0;
+    try {
+        std::string buf;
+        SI_Error rc = handle->ini.Save(buf, add_signature != 0);
+        if (rc < 0) return to_status(rc);
+        auto* copy = new char[buf.size() + 1];
+        std::memcpy(copy, buf.data(), buf.size());
+        copy[buf.size()] = '\0';
+        *out_data = copy;
+        *out_len = buf.size();
+        return static_cast<simpleini_status_t>(rc);
+    } catch (...) { return translate(); }
+}
+
+// ---- SI_UTF8 shim implementations -----------------------------------------
+
+extern "C" int simpleini_utf8_decode(const char** src, const char* end, unsigned int* cp) {
+    if (!src || !*src || !end || !cp) return 0;
+    char32_t c = 0;
+    if (!SI_UTF8::Decode(*src, end, c)) return 0;
+    *cp = static_cast<unsigned int>(c);
+    return 1;
+}
+
+extern "C" int simpleini_utf8_encode(unsigned int cp, char* dst, int cap) {
+    if (!dst || cap < 0) return -1;
+    return SI_UTF8::Encode(static_cast<char32_t>(cp), dst, static_cast<size_t>(cap));
+}
+
+extern "C" unsigned int simpleini_utf8_replacement(void) {
+    return static_cast<unsigned int>(SI_UTF8::REPLACEMENT);
+}
+#endif // SI_CONVERT_GENERIC

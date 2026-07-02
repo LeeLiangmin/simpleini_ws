@@ -5,7 +5,7 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: TestRoundTrip.TestStandard
 // Source: tests/ts_roundtrip.cpp:19-48
-// Assertion Count: 6
+// Assertion Count: 4
 #[test]
 fn test_translate_ts_roundtrip_testroundtrip_teststandard() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -14,7 +14,7 @@ fn test_translate_ts_roundtrip_testroundtrip_teststandard() -> Result<(), Simple
     // input = "..."; SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
     let input = "; File comment\n\n\n; Section 1 comment\n[section1]\n\n\n; Section 2 comment\n[section2]\n\n; key1 comment\nkey1 = string\n\n; key 2 comment\nkey2 = true\nkey3 = 3.1415\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // const char *result = ini.GetValue("section2", "key1");
@@ -23,11 +23,11 @@ let _result =     ini.load_data(input);
     assert_eq!(val, "string");
 
     // rc = ini.Save(output); ASSERT_EQ(rc, SI_OK);
-let _result =     ini.save_string(false);
+    let _result  = ini.save_string(false);
     assert!(matches!(_result, Ok(_)));
 
     // output.erase(std::remove(output.begin(), output.end(), '\r'), output.end());
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STREQ(input.c_str(), output.c_str());
     assert_eq!(input, output);
 
@@ -51,7 +51,7 @@ fn test_translate_ts_roundtrip_testroundtrip_testmultigood() -> Result<(), Simpl
 
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     // ASSERT_STREQ(input.c_str(), output.c_str());
     assert_eq!(input, output);
@@ -76,7 +76,7 @@ fn test_translate_ts_roundtrip_testroundtrip_testmultibad() -> Result<(), Simple
 
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     // ASSERT_STRNE(input.c_str(), output.c_str());
     assert_ne!(input, output);
@@ -98,17 +98,17 @@ fn test_translate_ts_roundtrip_testroundtrip_testspacestrue() -> Result<(), Simp
     // input = "[section]\nkey = string1\n";
     // SI_Error rc = ini.LoadData(input); ASSERT_EQ(rc, SI_OK);
     let input = "[section]\nkey = string1\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // ini.SetSpaces(true);
     ini.set_spaces(true).unwrap();
 
     // rc = ini.Save(output); ASSERT_EQ(rc, SI_OK);
-let _result =     ini.save_string(false);
+    let _result  = ini.save_string(false);
     assert!(matches!(_result, Ok(_)));
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STREQ(input.c_str(), output.c_str());
     assert_eq!(input, output);
 
@@ -117,7 +117,7 @@ let _result =     ini.save_string(false);
 
 // Translated from gtest: TestRoundTrip.TestSpacesFalse
 // Source: tests/ts_roundtrip.cpp:96-115
-// Assertion Count: 7
+// Assertion Count: 4
 #[test]
 fn test_translate_ts_roundtrip_testroundtrip_testspacesfalse() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -126,17 +126,17 @@ fn test_translate_ts_roundtrip_testroundtrip_testspacesfalse() -> Result<(), Sim
     // input = "[section]\nkey = string1\n";
     // SI_Error rc = ini.LoadData(input); ASSERT_EQ(rc, SI_OK);
     let input = "[section]\nkey = string1\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // ini.SetSpaces(false);
     ini.set_spaces(false).unwrap();
 
     // rc = ini.Save(output); ASSERT_EQ(rc, SI_OK);
-let _result =     ini.save_string(false);
+    let _result  = ini.save_string(false);
     assert!(matches!(_result, Ok(_)));
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STRNE(input.c_str(), output.c_str());
     assert_ne!(input, output);
     // ASSERT_STREQ(expected.c_str(), output.c_str());
@@ -148,7 +148,7 @@ let _result =     ini.save_string(false);
 
 // Translated from gtest: TestRoundTrip.TestWithBOM
 // Source: tests/ts_roundtrip.cpp:143-147
-// Assertion Count: 1
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_roundtrip_testroundtrip_testwithbom() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -168,7 +168,7 @@ fn test_translate_ts_roundtrip_testroundtrip_testwithbom() -> Result<(), SimpleI
     let (val, _) = ini.get_value(tesuto1, tesuto2).expect("key should exist");
     assert_eq!(val, tesuto3);
 
-    let output = ini.save_string(true)?.replace('\r', "");
+    let output  = ini.save_string(true)?.replace('\r', "");
     // ASSERT_STREQ(input.c_str(), output.c_str());
     assert_eq!(input, output);
 
@@ -177,7 +177,7 @@ fn test_translate_ts_roundtrip_testroundtrip_testwithbom() -> Result<(), SimpleI
 
 // Translated from gtest: TestRoundTrip.TestWithoutBOM
 // Source: tests/ts_roundtrip.cpp:149-156
-// Assertion Count: 2
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_roundtrip_testroundtrip_testwithoutbom() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -199,7 +199,7 @@ fn test_translate_ts_roundtrip_testroundtrip_testwithoutbom() -> Result<(), Simp
 
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STRNE(input.c_str(), output.c_str());
     assert_ne!(input, output);
     // ASSERT_STREQ(expected.c_str(), output.c_str());
@@ -222,14 +222,14 @@ fn test_translate_ts_roundtrip_testroundtrip_testallowkeyonly1() -> Result<(), S
 
     // input = ...; SI_Error rc = ini.LoadData(input); ASSERT_EQ(rc, SI_OK);
     let input = "[section1]\nkey1 = string\nkey2 = \nkey3= \nkey4=\nkey5\n\nNever going to give you up\nNever going to let you down\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // rc = ini.Save(output); ASSERT_EQ(rc, SI_OK);
-let _result =     ini.save_string(false);
+    let _result  = ini.save_string(false);
     assert!(matches!(_result, Ok(_)));
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STREQ(expect.c_str(), output.c_str());
     let expected = "[section1]\nkey1 = string\nkey2 = \nkey3 = \nkey4 = \n";
     assert_eq!(expected, output);
@@ -250,14 +250,14 @@ fn test_translate_ts_roundtrip_testroundtrip_testallowkeyonly2() -> Result<(), S
 
     // input = ...; SI_Error rc = ini.LoadData(input); ASSERT_EQ(rc, SI_OK);
     let input = "[section1]\nkey1\nkey2\n[section2]\nkey1 = string\nkey2 = \nkey3= \nkey4=\n\nkey5\n\nNever going to give you up\n\nNever going to let you down\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // rc = ini.Save(output); ASSERT_EQ(rc, SI_OK);
-let _result =     ini.save_string(false);
+    let _result  = ini.save_string(false);
     assert!(matches!(_result, Ok(_)));
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
     // ASSERT_STREQ(expect.c_str(), output.c_str());
     let expected = "[section1]\nkey1\nkey2\n\n\n[section2]\nkey1 = string\nkey2\nkey3\nkey4\nkey5\nNever going to give you up\nNever going to let you down\n";
     assert_eq!(expected, output);

@@ -7,6 +7,25 @@ edition = "2021"
 bindgen = "0.72"
 cc = "1"
 
+# Feature ←→ C++ macro mapping (build.rs active_defines() drives both cc::Build and bindgen):
+#
+# Additive features (not mutually exclusive):
+#   iostream        → SI_SUPPORT_IOSTREAMS   (LoadData(istream&), Save(ostream&), StreamWriter)
+#
+# Converter features (MUTUALLY EXCLUSIVE — if several are enabled, the first wins):
+#   convert-generic → SI_CONVERT_GENERIC     (built-in UTF-8↔wchar_t, enables SI_ConvertW, CSimpleIniW)
+#   convert-win32   → SI_CONVERT_WIN32       (Win32 MultiByteToWideChar/WideCharToMultiByte, requires <windows.h>)
+#   convert-icu     → SI_CONVERT_ICU         (IBM ICU library, requires <unicode/ucnv.h> + icuuc.lib)
+#   (none of these) → SI_NO_CONVERSION       (Linux/macOS default: char API only, no wide-char types)
+#
+# SIMPLEINI_COVERAGE is always defined (not feature-gated).
+[features]
+default = ["iostream"]
+iostream = []
+convert-generic = []
+convert-win32 = []
+convert-icu = []
+
 [dependencies]
 libc = "0.2"
 

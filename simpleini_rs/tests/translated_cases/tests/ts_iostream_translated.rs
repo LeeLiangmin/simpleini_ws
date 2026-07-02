@@ -5,7 +5,7 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: LoadFileRegression.LoadsFromFilePointer
 // Source: tests/ts_iostream.cpp:62-79
-// Assertion Count: 5
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_iostream_loadfileregression_loadsfromfilepointer() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -30,11 +30,14 @@ fn test_translate_ts_iostream_loadfileregression_loadsfromfilepointer() -> Resul
 // Source: tests/ts_iostream.cpp:11-16
 // Assertion Count: 2
 // Note: uses load_data instead of istream API (equivalent semantics)
+// Translated from gtest: IostreamLoad.LoadsTextStream
+// Source: tests/ts_iostream.cpp
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_iostream_iostreamload_loadstextstream() -> Result<(), SimpleIniError> {
     // C++ translation
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-let _result =     ini.load_data("[section]\nkey = value\n");
+    let _result  = ini.load_data("[section]\nkey = value\n");
     assert!(matches!(_result, Ok(_)));
 
     assert_eq!(ini.get_value("section", "key").map(|(v,_)| v).unwrap_or(""), "value");

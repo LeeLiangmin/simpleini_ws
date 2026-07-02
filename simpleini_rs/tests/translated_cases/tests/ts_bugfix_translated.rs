@@ -23,7 +23,7 @@ fn test_translate_ts_bugfix_testbugfix_testemptysection() -> Result<(), SimpleIn
     // ASSERT_STREQ(expected.c_str(), output.c_str());
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     let expected = "rkey = rval\n\n\n[foo]\nskey = sval\n\n\n[bar]\nskey = sval\n";
     assert_eq!(output, expected);
@@ -42,7 +42,7 @@ fn test_translate_ts_bugfix_testbugfix_testmultilineignoretrailspace0() -> Resul
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
     let input = "; multiline values\nkey = <<<EOS\nThis is a\nmultiline value\nand it ends.\nEOS\n\n[section]\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // ini.Save(output);
@@ -50,7 +50,7 @@ let _result =     ini.load_data(input);
     // ASSERT_STREQ(expected.c_str(), output.c_str());
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     let expected = "; multiline values\n\n\nkey = <<<END_OF_TEXT\nThis is a\nmultiline value\nand it ends.\nEND_OF_TEXT\n\n\n[section]\n";
     assert_eq!(output, expected);
@@ -69,14 +69,14 @@ fn test_translate_ts_bugfix_testbugfix_testmultilineignoretrailspace1() -> Resul
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
     let input = "; multiline values\nkey = <<<EOS\nThis is a\nmultiline value\nand it ends.\nEOS \n\n[section]\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // ini.Save(output);
     // ASSERT_STREQ(expected.c_str(), output.c_str());
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     let expected = "; multiline values\n\n\nkey = <<<END_OF_TEXT\nThis is a\nmultiline value\nand it ends.\nEND_OF_TEXT\n\n\n[section]\n";
     assert_eq!(output, expected);
@@ -95,14 +95,14 @@ fn test_translate_ts_bugfix_testbugfix_testmultilineignoretrailspace2() -> Resul
     // SI_Error rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
     let input = "; multiline values\nkey = <<<EOS\nThis is a\nmultiline value\nand it ends.\nEOS  \n\n[section]\n";
-let _result =     ini.load_data(input);
+    let _result  = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // ini.Save(output);
     // ASSERT_STREQ(expected.c_str(), output.c_str());
     ini.save_string(false)?;
 
-    let output = ini.save_string(false)?.replace('\r', "");
+    let output  = ini.save_string(false)?.replace('\r', "");
 
     let expected = "; multiline values\n\n\nkey = <<<END_OF_TEXT\nThis is a\nmultiline value\nand it ends.\nEND_OF_TEXT\n\n\n[section]\n";
     assert_eq!(output, expected);

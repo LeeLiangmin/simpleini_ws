@@ -1,107 +1,108 @@
-// translated from tests/ts-noconvert.cpp
-// Source: tests/ts_noconvert.cpp
+// tests/translated_cases/tests/ts_noconvert_translated.rs
+// Translated from legacy test file: tests/ts_noconvert.cpp
 
 use simpleini_sys::{SimpleIni, SimpleIniError};
 
-fn helper() -> Result<SimpleIni, SimpleIniError> {
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-    ini.set_unicode(true).unwrap();
-    let _ret = ini.load_file("../simpleini/tests/tests.ini");
-    Ok(ini)
-}
-
+// Source: tests/ts_noconvert.cpp:19-22
 // Translated from gtest: TestNoConvert.TestSectionAKeyAValA
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavala() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("section1", "key1").expect("key should exist");
-    assert_eq!(val, "value1");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("section1", "key1").map(|(v,_)| v).unwrap_or(""), "value1");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:24-28
 // Translated from gtest: TestNoConvert.TestSectionAKeyAValU
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavalu() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("section2", "test2").expect("key should exist");
-    assert_eq!(val, "テスト2");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("section2", "test2").map(|(v,_)| v).unwrap_or(""), "テスト2");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:30-34
 // Translated from gtest: TestNoConvert.TestSectionAKeyUValA
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvala() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("section2", "テスト").expect("key should exist");
-    assert_eq!(val, "test");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("section2", "テスト").map(|(v,_)| v).unwrap_or(""), "test");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:36-41
 // Translated from gtest: TestNoConvert.TestSectionAKeyUValU
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvalu() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("section2", "テスト2").expect("key should exist");
-    assert_eq!(val, "テスト二");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("section2", "テスト2").map(|(v,_)| v).unwrap_or(""), "テスト二");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:43-47
 // Translated from gtest: TestNoConvert.TestSectionUKeyAValA
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavala() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("検査", "key2").expect("key should exist");
-    assert_eq!(val, "value2");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("検査", "key2").map(|(v,_)| v).unwrap_or(""), "value2");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:49-54
 // Translated from gtest: TestNoConvert.TestSectionUKeyAValU
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavalu() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("検査", "test2").expect("key should exist");
-    assert_eq!(val, "テスト2");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("検査", "test2").map(|(v,_)| v).unwrap_or(""), "テスト2");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:56-61
 // Translated from gtest: TestNoConvert.TestSectionUKeyUValA
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyuvala() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("検査", "テスト").expect("key should exist");
-    assert_eq!(val, "test");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("検査", "テスト").map(|(v,_)| v).unwrap_or(""), "test");
     Ok(())
 }
 
+// Source: tests/ts_noconvert.cpp:63-68
 // Translated from gtest: TestNoConvert.TestSectionUKeyUValU
-// Source: tests/ts_noconvert.cpp
 // Assertion Count: 1
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyuvalu() -> Result<(), SimpleIniError> {
-    // C++ translation
-    let ini = helper().unwrap();
-    let (val, _) = ini.get_value("検査", "テスト2").expect("key should exist");
-    assert_eq!(val, "テスト二");
+    // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
+    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    ini.set_unicode(true).unwrap();
+    ini.load_file("../simpleini/tests/tests.ini")?;
+    assert_eq!(ini.get_value("検査", "テスト2").map(|(v,_)| v).unwrap_or(""), "テスト二");
     Ok(())
 }

@@ -345,7 +345,7 @@ fn test_simpleini_scenario_14() {
 #[test]
 fn test_simpleini_scenario_15() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("section", "key", "value").unwrap();
+    ini.set_value("section", Some("key"), Some("value")).unwrap();
     let (val, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(val, "value");
 }
@@ -358,7 +358,7 @@ fn test_simpleini_scenario_15() {
 fn test_simpleini_scenario_16() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_data("[section]\nkey = old\n").unwrap();
-    ini.set_value("section", "key", "new").unwrap();
+    ini.set_value("section", Some("key"), Some("new")).unwrap();
     let (val, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(val, "new");
 }
@@ -458,7 +458,7 @@ fn test_simpleini_section_10() {
 #[test]
 fn test_simpleini_scenario_19() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("Section", "Key", "value").unwrap();
+    ini.set_value("Section", Some("Key"), Some("value")).unwrap();
     let (v1, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(v1, "value");
     let (v2, _) = ini.get_value("SECTION", "KEY").unwrap();
@@ -746,6 +746,7 @@ fn test_simpleini_scenario_39() {
 // - **WHEN** 调用 `LoadData(istream)`
 // - **THEN** MUST 返回 `SI_OK`
 #[test]
+#[cfg(feature = "iostream")]
 fn test_simpleini_istream() {
     let dir = std::env::temp_dir();
     let p = dir.join("test_load_istream.ini");
@@ -760,6 +761,7 @@ fn test_simpleini_istream() {
 // - **WHEN** 调用 `Save(ostream)`
 // - **THEN** MUST 返回 `SI_OK`
 #[test]
+#[cfg(feature = "iostream")]
 fn test_simpleini_ostream() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_data("[section]\nkey=value\n").unwrap();

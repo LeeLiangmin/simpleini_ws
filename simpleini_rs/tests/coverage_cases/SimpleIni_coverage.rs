@@ -67,7 +67,7 @@ fn test_cov_set_force_replace_multikey() {
     let mut ini = SimpleIni::new(false, true, false).unwrap();
     ini.load_data("[S]\nk=v1\nk=v2\nk=v3\n").unwrap();
     // force_replace=true removes all prior values and inserts one
-    ini.set_value("S", "k", "replaced").unwrap();
+    ini.set_value("S", Some("k"), Some("replaced")).unwrap();
     let vals = ini.get_all_values("S", "k").unwrap();
     assert!(!vals.is_empty());
 }
@@ -274,6 +274,7 @@ fn test_cov_error_display_fail() {
 
 // Load data with embedded NUL byte (exercise error path)
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_load_nul_byte() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     // Write binary data with NULs, load via istream
@@ -420,6 +421,7 @@ fn test_cov_file_fp_roundtrip() {
 
 // Load istream file error (nonexistent)
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_istream_file_error() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     let result = ini.load_data_istream_file("/nonexistent_file_xyz.ini");
@@ -428,6 +430,7 @@ fn test_cov_istream_file_error() {
 
 // Save ostream file (exercise Save(ostream) path)
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_ostream_with_signature() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_data("[s]\nk=v\n").unwrap();
@@ -706,6 +709,7 @@ fn test_cov_allow_key_only_roundtrip() {
 
 // Load istream file with regular content (exercise istream read loop)
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_istream_valid_file() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     let dir = std::env::temp_dir();
@@ -718,6 +722,7 @@ fn test_cov_istream_valid_file() {
 
 // Save ostream with multiple sections (exercise Save(ostream) path)
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_ostream_multi_section() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_data("[s1]\nk1=v1\n[s2]\nk2=v2\n").unwrap();
@@ -772,7 +777,7 @@ fn test_cov_case_roundtrip() {
 #[test]
 fn test_cov_unicode_get_set() {
     let mut ini = SimpleIni::new(true, false, false).unwrap();
-    ini.set_value("s", "k", "val").unwrap();
+    ini.set_value("s", Some("k"), Some("val")).unwrap();
     assert_eq!(ini.get_value("s", "k").unwrap().0, "val");
     assert!(ini.is_unicode());
 }
@@ -846,7 +851,7 @@ fn test_cov_bom_with_whitespace() {
 fn test_cov_save_no_spaces_roundtrip() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_spaces(false).unwrap();
-    ini.set_value("s", "k", "v").unwrap();
+    ini.set_value("s", Some("k"), Some("v")).unwrap();
     let out = ini.save_string(false).unwrap();
     assert!(out.contains("k=v"));
 }
@@ -881,6 +886,7 @@ fn test_cov_load_inline_comments() {
 
 // Save ostream file roundtrip
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_ostream_roundtrip() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_data("[s]\nk1=v1\nk2=v2\n").unwrap();
@@ -896,6 +902,7 @@ fn test_cov_ostream_roundtrip() {
 
 // Large file via ostream/istream roundtrip
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_large_ostream_roundtrip() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     let mut data = String::new();
@@ -953,6 +960,7 @@ fn test_cov_load_file_mem_empty() {
 
 // Load via istream twice → exercises NUL-check + bCopyStrings
 #[test]
+#[cfg(feature = "iostream")]
 fn test_cov_load_istream_twice() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.load_istream_twice("[s1]\nk=v\n", "[s2]\nk=v\n").unwrap();
@@ -998,7 +1006,7 @@ fn test_cov_load_file_mem_large() {
 
 fn test_cov_set_global_key() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("", "globalkey", "globalval").unwrap();
+    ini.set_value("", Some("globalkey"), Some("globalval")).unwrap();
     assert_eq!(ini.get_value("", "globalkey").unwrap().0, "globalval");
 }
 
@@ -1100,6 +1108,6 @@ fn test_cov_special_value_chars() {
 #[test]
 fn test_cov_global_section_set() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("", "g", "v").unwrap();
+    ini.set_value("", Some("g"), Some("v")).unwrap();
     assert_eq!(ini.get_value("", "g").unwrap().0, "v");
 }

@@ -149,7 +149,7 @@ fn test_translate_ts_boolean_testboolean_testgetboolvaluemissing() -> Result<(),
     // std::string input = "[bools]\n";
     // SI_SimpleIniError rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[bools]\n");
+    let _result  = ini.load_data("[bools]\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_TRUE(ini.GetBoolValue("bools", "missing", true));
@@ -167,7 +167,7 @@ let _result =     ini.load_data("[bools]\n");
 
 // Translated from gtest: TestBoolean.TestSetBoolValueFormat
 // Source: tests/ts_boolean.cpp:141-152
-// Assertion Count: 3
+// Assertion Count: 2
 #[test]
 fn test_translate_ts_boolean_testboolean_testsetboolvalueformat() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -181,7 +181,7 @@ fn test_translate_ts_boolean_testboolean_testsetboolvalueformat() -> Result<(), 
     // std::string output;
     // SI_SimpleIniError rc = ini.Save(output);
     // ASSERT_EQ(rc, SI_OK);
-let output = ini.save_string(false);
+    let output  = ini.save_string(false)?;
 
     // EXPECT_NE(output.find("enabled = true"), std::string::npos);
     // EXPECT_NE(output.find("disabled = false"), std::string::npos);
@@ -202,7 +202,7 @@ fn test_translate_ts_boolean_testboolean_testgetboolvaluewhitespace() -> Result<
     // std::string input = "...";
     // SI_SimpleIniError rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[bools]\npadded =   true   \ntabs =\tfalse\t\n");
+    let _result  = ini.load_data("[bools]\npadded =   true   \ntabs =\tfalse\t\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_TRUE(ini.GetBoolValue("bools", "padded", false));
@@ -227,7 +227,7 @@ fn test_translate_ts_boolean_testboolean_testbooleanmultikey() -> Result<(), Sim
     // std::string input = "...";
     // SI_SimpleIniError rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[bools]\nflag = true\nflag = false\nflag = yes\n");
+    let _result  = ini.load_data("[bools]\nflag = true\nflag = false\nflag = yes\n");
     assert!(matches!(_result, Ok(_)));
 
     // bool hasMultiple = false;
@@ -248,7 +248,7 @@ let _result =     ini.load_data("[bools]\nflag = true\nflag = false\nflag = yes\
 
 // Translated from gtest: TestBoolean.TestBooleanRoundtrip
 // Source: tests/ts_boolean.cpp:213-231
-// Assertion Count: 5
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_boolean_testboolean_testbooleanroundtrip() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -264,7 +264,7 @@ fn test_translate_ts_boolean_testboolean_testbooleanroundtrip() -> Result<(), Si
     // std::string output;
     // SI_SimpleIniError rc = ini.Save(output);
     // ASSERT_EQ(rc, SI_OK);
-let output = ini.save_string(false);
+    let output  = ini.save_string(false)?;
 
     // CSimpleIniA ini2;
     // ini2.SetUnicode();
@@ -295,7 +295,7 @@ fn test_translate_ts_boolean_testboolean_testboolvalueoftypo() -> Result<(), Sim
     // std::string input = "[bools]\ntypo = of\n";
     // SI_SimpleIniError rc = ini.LoadData(input);
     // ASSERT_EQ(rc, SI_OK);
-let _result =     ini.load_data("[bools]\ntypo = of\n");
+    let _result  = ini.load_data("[bools]\ntypo = of\n");
     assert!(matches!(_result, Ok(_)));
 
     // ASSERT_FALSE(ini.GetBoolValue("bools", "typo", true));
@@ -307,7 +307,7 @@ let _result =     ini.load_data("[bools]\ntypo = of\n");
 
 // Translated from gtest: TestBoolean.TestSetBoolValue
 // Source: tests/ts_boolean.cpp:113-125
-// Assertion Count: 4
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_boolean_testboolean_testsetboolvalue() -> Result<(), SimpleIniError> {
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
@@ -328,7 +328,7 @@ fn test_translate_ts_boolean_testboolean_testsetboolvalue() -> Result<(), Simple
 
 // Translated from gtest: TestBoolean.TestSetBoolValueUpdate
 // Source: tests/ts_boolean.cpp:128-138
-// Assertion Count: 4
+// Assertion Count: 3
 #[test]
 fn test_translate_ts_boolean_testboolean_testsetboolvalueupdate() -> Result<(), SimpleIniError> {
     // C++ translation
@@ -351,7 +351,7 @@ fn test_translate_ts_boolean_testboolean_testsetboolvalueforcereplace() -> Resul
     let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
-let _result =     ini.load_data("[bools]\nvalue = true\nvalue = false\n");
+    let _result  = ini.load_data("[bools]\nvalue = true\nvalue = false\n");
     assert!(matches!(_result, Ok(_)));
 
     let result = ini.set_bool_ex_rc("bools", "value", true, true);

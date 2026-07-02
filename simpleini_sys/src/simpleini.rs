@@ -728,6 +728,7 @@ impl SimpleIni {
 
     /// Load INI data from a file via `std::ifstream`.
     /// The C++ shim opens an ifstream from `path` and calls `LoadData(istream&)`.
+    #[cfg(feature = "iostream")]
     pub fn load_data_istream_file(&mut self, path: &str) -> Result<()> {
         let c_path = CString::new(path).map_err(|_| Error::from_status(Error::FAIL))?;
         // SAFETY: c_path is a valid NUL-terminated string; handle.raw is valid.
@@ -737,6 +738,7 @@ impl SimpleIni {
 
     /// Save INI data to a file via `std::ofstream`.
     /// The C++ shim opens an ofstream to `path` and calls `Save(ostream&, bool)`.
+    #[cfg(feature = "iostream")]
     pub fn save_ostream_file(&self, path: &str, add_signature: bool) -> Result<()> {
         let c_path = CString::new(path).map_err(|_| Error::from_status(Error::FAIL))?;
         // SAFETY: c_path is a valid NUL-terminated string; handle.raw is valid.
@@ -799,6 +801,7 @@ impl SimpleIni {
     }
 
     /// Load data via istream twice, exercising NUL-detection and bCopyStrings.
+    #[cfg(feature = "iostream")]
     pub fn load_istream_twice(&mut self, data1: &str, data2: &str) -> Result<()> {
         let status = unsafe {
             ffi::simpleini_load_istream_twice(
@@ -831,4 +834,106 @@ pub fn coverage_get_add_entry_fail_after() -> i32 {
 /// return an error, triggering the SI_FAIL converter error path.
 pub fn coverage_set_converter_fail_after(n: i32) {
     unsafe { ffi::simpleini_coverage_set_converter_fail_after(n) }
+}
+
+// ---- Wide-char SimpleIni (CSimpleIniW) — gated by SI_CONVERT_GENERIC ----
+
+#[cfg(feature = "convert-generic")]
+pub struct SimpleIniW {
+    raw: NonNull<ffi::simpleini_w_t>,
+}
+
+#[cfg(feature = "convert-generic")]
+impl SimpleIniW {
+    pub fn new(is_utf8: bool, multi_key: bool, multi_line: bool) -> Result<Self> {
+        let mut raw = std::ptr::null_mut();
+        let status = unsafe {
+            ffi::simpleini_w_create(&mut raw, is_utf8 as i32, multi_key as i32, multi_line as i32)
+        };
+        check_status(status).map_err(|_| Error::from_status(status))?;
+        NonNull::new(raw)
+            .map(|raw| Self { raw })
+            .ok_or_else(|| Error::from_status(status))
+    }
+
+    pub fn load_file(&mut self, path: &str) -> Result<()> {
+        let c_path = CString::new(path).map_err(|_| Error::from_status(Error::FAIL))?;
+        let status = unsafe { ffi::simpleini_w_load_file(self.raw.as_ptr(), c_path.as_ptr()) };
+        check_status(status)
+    }
+
+    pub fn load_data(&mut self, data: &str) -> Result<()> {
+        let status = unsafe {
+            ffi::simpleini_w_load_data(self.raw.as_ptr(), data.as_ptr() as *const i8, data.len())
+        };
+        check_status(status)
+    }
+
+    pub fn get_value<'a>(&'a self, section: &str, key: &str) -> Option<(&'a str, bool)> {
+        let c_section = CString::new(section).ok()?;
+        let c_key = CString::new(key).ok()?;
+        let mut has_multiple = 0i32;
+        let raw_val = unsafe {
+            ffi::simpleini_w_get_value(
+                self.raw.as_ptr(),
+                c_section.as_ptr(),
+                c_key.as_ptr(),
+                std::ptr::null(),
+                &mut has_multiple,
+            )
+        };
+        if raw_val.is_null() { return None; }
+        let val = unsafe { std::ffi::CStr::from_ptr(raw_val) };
+        Some((val.to_str().unwrap_or(""), has_multiple != 0))
+    }
+
+    pub fn save_string(&self, add_signature: bool) -> Result<String> {
+        let mut data = std::ptr::null_mut::<i8>();
+        let mut len = 0usize;
+        let status = unsafe {
+            ffi::simpleini_w_save_string(self.raw.as_ptr(), &mut data, &mut len, add_signature as i32)
+        };
+        check_status(status)?;
+        let vec = unsafe { std::slice::from_raw_parts(data as *const u8, len) }.to_vec();
+        unsafe { ffi::simpleini_free_string(data) };
+        String::from_utf8(vec).map_err(|_| Error::from_status(Error::FAIL))
+    }
+}
+
+#[cfg(feature = "convert-generic")]
+impl Drop for SimpleIniW {
+    fn drop(&mut self) {
+        unsafe { ffi::simpleini_w_destroy(self.raw.as_ptr()) }
+    }
+}
+
+// ---- SI_UTF8 encoding/decoding helpers — gated by SI_CONVERT_GENERIC ------
+
+/// Decodes one UTF-8 code point. Returns `Some(cp)` on success, `None` on failure.
+#[cfg(feature = "convert-generic")]
+pub fn utf8_decode(src: &mut &[u8]) -> Option<u32> {
+    let mut cp: u32 = 0;
+    let mut ptr: *const i8 = src.as_ptr() as *const i8;
+    let end: *const i8 = unsafe { ptr.add(src.len()) };
+    let ok = unsafe { ffi::simpleini_utf8_decode(&mut ptr, end, &mut cp) };
+    if ok == 0 { return None; }
+    *src = unsafe { std::slice::from_raw_parts(ptr as *const u8, end as usize - ptr as usize) };
+    Some(cp)
+}
+
+/// Encodes a code point as UTF-8. Returns the encoded bytes on success, or error on failure.
+#[cfg(feature = "convert-generic")]
+pub fn utf8_encode(cp: u32) -> std::result::Result<[u8; 4], usize> {
+    let mut buf = [0u8; 4];
+    let n = unsafe { ffi::simpleini_utf8_encode(cp, buf.as_mut_ptr() as *mut i8, 4) };
+    if n < 1 { return Err(n as usize); }
+    let mut out = [0u8; 4];
+    out[..n as usize].copy_from_slice(&buf[..n as usize]);
+    Ok(out)
+}
+
+/// Returns the Unicode replacement character U+FFFD.
+#[cfg(feature = "convert-generic")]
+pub fn utf8_replacement() -> u32 {
+    unsafe { ffi::simpleini_utf8_replacement() }
 }

@@ -48,3 +48,15 @@ mod ts_noconvert_translated;
 
 #[path = "translated_cases/tests/ts_utf8_translated.rs"]
 mod ts_utf8_translated;
+
+#[path = "translated_cases/tests/ts_wchar_translated.rs"]
+#[cfg(feature = "convert-generic")]
+mod ts_wchar_translated;
+
+#[path = "translated_cases/tests/ts_utf8_conversion_translated.rs"]
+#[cfg(feature = "convert-generic")]
+mod ts_utf8_conversion_translated;
+
+#[path = "translated_cases/tests/ts_generic_wide_translated.rs"]
+#[cfg(feature = "convert-generic")]
+mod ts_generic_wide_translated;
