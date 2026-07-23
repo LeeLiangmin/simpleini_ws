@@ -2,7 +2,7 @@
 // Translated from legacy test file: tests/ts-utf8-conversion.cpp
 // Requires: convert-generic feature (enables SI_UTF8 via SI_CONVERT_GENERIC)
 
-use simpleini_sys::{utf8_decode, utf8_encode, utf8_replacement};
+use simpleini_rs::{utf8_decode, utf8_encode, utf8_replacement};
 
 // Source: tests/ts-utf8-conversion.cpp:310-322
 // Translated from gtest: Utf8Conversion.BomScalar_EncodesAndDecodes

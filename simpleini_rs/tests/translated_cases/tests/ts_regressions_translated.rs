@@ -1,7 +1,7 @@
 // tests/translated_cases/tests/ts_regressions_translated.rs
 // Translated from legacy test file: tests/ts_regressions.cpp
 
-use simpleini_sys::{SimpleIni, SimpleIniError};
+use simpleini_rs::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: ResetRegression.RestoresLoadOrderCounter
 // Source: tests/ts_regressions.cpp:208-220
@@ -11,9 +11,10 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 // Source: tests/ts_regressions.cpp
 // Assertion Count: 2
 #[test]
-fn test_translate_ts_regressions_resetregression_restoresloadordercounter() -> Result<(), SimpleIniError> {
+fn test_translate_ts_regressions_resetregression_restoresloadordercounter(
+) -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_value("section", Some("key"), Some("value"))?;
 
     ini.reset();

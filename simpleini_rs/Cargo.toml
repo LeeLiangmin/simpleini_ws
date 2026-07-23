@@ -4,11 +4,11 @@ version = "0.1.0"
 edition = "2021"
 
 [dependencies]
-simpleini_sys = { path = "../simpleini_sys" }
 
 [dev-dependencies]
+simpleini_sys = { path = "../simpleini_sys" }
 
 [features]
 default = ["iostream"]
-iostream = ["simpleini_sys/iostream"]
-convert-generic = ["simpleini_sys/convert-generic"]
+iostream = []
+convert-generic = []

@@ -23,10 +23,11 @@
 | tests/ts-regressions.cpp | cpp | none | skipped | test: 测试文件，不作为 spec 生成对象 |
 | tests/ts-iostream.cpp | cpp | none | skipped | test: 测试文件，不作为 spec 生成对象 |
 | tests/ts-wchar.cpp | cpp | none | skipped | test: 测试文件，仅在 Windows 平台构建，不作为 spec 生成对象 |
+| test_retry.h | header | none | pending | test: subagent retry 测试用 header |
 
 ## 统计信息
 
 - generated: 1
 - skipped: 18
-- pending: 0
-- total: 19
+- pending: 1
+- total: 20

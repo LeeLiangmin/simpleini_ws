@@ -1,6 +1,6 @@
 // tests/coverage_cases/SimpleIni_coverage.rs
 // Coverage-driven tests targeting uncovered branches in SimpleIni.h.
-use simpleini_sys::{SimpleIni, SimpleIniCase, SimpleIniError};
+use simpleini_rs::{SimpleIni, SimpleIniCase, SimpleIniError};
 
 // ===================================================================
 // GetBoolValue — all uncovered boolean literal paths (SimpleIni.h:2308-2343)
@@ -9,9 +9,18 @@ use simpleini_sys::{SimpleIni, SimpleIniCase, SimpleIniError};
 #[test]
 fn test_cov_get_bool_y_n_1_0() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[B]\na=yes\nb=y\nc=Y\nd=1\ne=no\nf=n\ng=N\nh=0\n").unwrap();
-    for (k, exp) in [("a",true),("b",true),("c",true),("d",true),
-                      ("e",false),("f",false),("g",false),("h",false)] {
+    ini.load_data("[B]\na=yes\nb=y\nc=Y\nd=1\ne=no\nf=n\ng=N\nh=0\n")
+        .unwrap();
+    for (k, exp) in [
+        ("a", true),
+        ("b", true),
+        ("c", true),
+        ("d", true),
+        ("e", false),
+        ("f", false),
+        ("g", false),
+        ("h", false),
+    ] {
         let (v, _) = ini.get_bool("B", k, !exp);
         assert_eq!(v, exp, "key={k}: expected {exp}");
     }
@@ -20,9 +29,14 @@ fn test_cov_get_bool_y_n_1_0() {
 #[test]
 fn test_cov_get_bool_on_off_cases() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[O]\na=on\nb=ON\nc=On\nd=oN\ne=off\nf=OFF\ng=OFF\nh=Off\n").unwrap();
-    for &k in &["a","b","c","d"] { assert!(ini.get_bool("O",k,false).0); }
-    for &k in &["e","f","g","h"] { assert!(!ini.get_bool("O",k,true).0); }
+    ini.load_data("[O]\na=on\nb=ON\nc=On\nd=oN\ne=off\nf=OFF\ng=OFF\nh=Off\n")
+        .unwrap();
+    for &k in &["a", "b", "c", "d"] {
+        assert!(ini.get_bool("O", k, false).0);
+    }
+    for &k in &["e", "f", "g", "h"] {
+        assert!(!ini.get_bool("O", k, true).0);
+    }
 }
 
 // ===================================================================
@@ -32,7 +46,8 @@ fn test_cov_get_bool_on_off_cases() {
 #[test]
 fn test_cov_get_long_hex_edges() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[N]\nhex_upper=0XFF\nno_digits=0x\nzero=0\n").unwrap();
+    ini.load_data("[N]\nhex_upper=0XFF\nno_digits=0x\nzero=0\n")
+        .unwrap();
     // uppercase 0X prefix
     assert_eq!(ini.get_long("N", "hex_upper", -1).0, 255);
     // "0x" with no digits returns default
@@ -48,7 +63,8 @@ fn test_cov_get_long_hex_edges() {
 #[test]
 fn test_cov_get_double_formats() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[D]\nsci=1.5e3\nneg=-2.75\nzero=0.0\nbad=abc\n").unwrap();
+    ini.load_data("[D]\nsci=1.5e3\nneg=-2.75\nzero=0.0\nbad=abc\n")
+        .unwrap();
     let (v, _) = ini.get_double("D", "sci", 0.0);
     assert!((v - 1500.0).abs() < 1e-9);
     let (v, _) = ini.get_double("D", "neg", 0.0);
@@ -131,7 +147,8 @@ fn test_cov_load_empty_whitespace() {
 #[test]
 fn test_cov_load_comment_only() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("; file comment\n# another comment\n").unwrap();
+    ini.load_data("; file comment\n# another comment\n")
+        .unwrap();
     assert!(ini.is_empty());
 }
 
@@ -176,9 +193,9 @@ fn test_cov_roundtrip_save_reload() {
     let saved = ini.save_string(false).unwrap();
     let mut ini2 = SimpleIni::new(false, false, false).unwrap();
     ini2.load_data(&saved).unwrap();
-    assert_eq!(ini2.get_value("A","x").unwrap().0, "1");
-    assert_eq!(ini2.get_value("A","y").unwrap().0, "2");
-    assert_eq!(ini2.get_value("B","z").unwrap().0, "3");
+    assert_eq!(ini2.get_value("A", "x").unwrap().0, "1");
+    assert_eq!(ini2.get_value("A", "y").unwrap().0, "2");
+    assert_eq!(ini2.get_value("B", "z").unwrap().0, "3");
 }
 
 // ===================================================================
@@ -188,7 +205,8 @@ fn test_cov_roundtrip_save_reload() {
 #[test]
 fn test_cov_multiline_multiple_blocks() {
     let mut ini = SimpleIni::new(false, false, true).unwrap();
-    ini.load_data("[S]\nk1 = <<<TAG\nline1\nTAG\nk2 = <<<END\nline2\nEND\n").unwrap();
+    ini.load_data("[S]\nk1 = <<<TAG\nline1\nTAG\nk2 = <<<END\nline2\nEND\n")
+        .unwrap();
     let (v1, _) = ini.get_value("S", "k1").unwrap();
     assert_eq!(v1, "line1");
     let (v2, _) = ini.get_value("S", "k2").unwrap();
@@ -240,7 +258,10 @@ fn test_cov_set_spaces_save() {
     ini.set_spaces(true).unwrap();
     ini.load_data("[A]\nx=y\n").unwrap();
     let s = ini.save_string(false).unwrap();
-    assert!(s.contains("x = y"), "SetSpaces(true) should produce 'key = value'");
+    assert!(
+        s.contains("x = y"),
+        "SetSpaces(true) should produce 'key = value'"
+    );
 }
 
 #[test]
@@ -261,7 +282,9 @@ fn test_cov_set_allow_key_only_save() {
 fn test_cov_error_display_fail() {
     // Try loading a non-existent file to generate an error
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    let e = ini.load_file("/definitely_does_not_exist_42.ini").unwrap_err();
+    let e = ini
+        .load_file("/definitely_does_not_exist_42.ini")
+        .unwrap_err();
     let msg = format!("{e}");
     // The FAIL display should include the description, not just the code
     assert!(!msg.is_empty());
@@ -455,7 +478,8 @@ fn test_cov_output_writer_sig() {
 #[test]
 fn test_cov_multiline_multiple_tags() {
     let mut ini = SimpleIni::new(false, false, true).unwrap();
-    ini.load_data("[s]\nblock1 = <<<TAG1\nline1\nTAG1\nblock2 = <<<TAG2\nline2\nTAG2\n").unwrap();
+    ini.load_data("[s]\nblock1 = <<<TAG1\nline1\nTAG1\nblock2 = <<<TAG2\nline2\nTAG2\n")
+        .unwrap();
     let (v1, _) = ini.get_value("s", "block1").unwrap();
     let (v2, _) = ini.get_value("s", "block2").unwrap();
     assert_eq!(v1, "line1");
@@ -609,7 +633,8 @@ fn test_cov_converter_empty() {
 fn test_cov_load_invalid_lines() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     // Lines without '=' and not a section: IsValidLine returns false
-    ini.load_data("[s]\nvalid_key=valid_val\nbadlinewithnoequals\njusttext\nk2=v2\n").unwrap();
+    ini.load_data("[s]\nvalid_key=valid_val\nbadlinewithnoequals\njusttext\nk2=v2\n")
+        .unwrap();
     assert_eq!(ini.get_value("s", "valid_key").unwrap().0, "valid_val");
     assert_eq!(ini.get_value("s", "k2").unwrap().0, "v2");
 }
@@ -671,7 +696,8 @@ fn test_cov_long_section_name() {
 #[test]
 fn test_cov_multiline_deep() {
     let mut ini = SimpleIni::new(false, false, true).unwrap();
-    ini.load_data("[s]\nkey = <<<TAG\nline1\nline2\nline3\nline4\nline5\nTAG\n").unwrap();
+    ini.load_data("[s]\nkey = <<<TAG\nline1\nline2\nline3\nline4\nline5\nTAG\n")
+        .unwrap();
     let (val, _) = ini.get_value("s", "key").unwrap();
     assert_eq!(val, "line1\nline2\nline3\nline4\nline5");
 }
@@ -681,7 +707,8 @@ fn test_cov_multiline_deep() {
 fn test_cov_multiline_tag_in_value() {
     let mut ini = SimpleIni::new(false, false, true).unwrap();
     // The end tag is TAG, and content line contains "TAG" which should not terminate
-    ini.load_data("[s]\nkey = <<<END\nline containing END word\nmore text\nEND\n").unwrap();
+    ini.load_data("[s]\nkey = <<<END\nline containing END word\nmore text\nEND\n")
+        .unwrap();
     let (val, _) = ini.get_value("s", "key").unwrap();
     assert_eq!(val, "line containing END word\nmore text");
 }
@@ -690,7 +717,8 @@ fn test_cov_multiline_tag_in_value() {
 #[test]
 fn test_cov_multiline_disabled_literal() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[s]\nkey = <<<END\nnot multiline\nEND\n").unwrap();
+    ini.load_data("[s]\nkey = <<<END\nnot multiline\nEND\n")
+        .unwrap();
     let (val, _) = ini.get_value("s", "key").unwrap();
     // Without multiline, the <<<END is treated as literal value
     assert_eq!(val, "<<<END");
@@ -879,7 +907,8 @@ fn test_cov_converter_mbcs() {
 #[test]
 fn test_cov_load_inline_comments() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[s]\nk=v\n; this is a comment\n# another comment\nk2=v2\n").unwrap();
+    ini.load_data("[s]\nk=v\n; this is a comment\n# another comment\nk2=v2\n")
+        .unwrap();
     assert_eq!(ini.get_value("s", "k").unwrap().0, "v");
     assert_eq!(ini.get_value("s", "k2").unwrap().0, "v2");
 }
@@ -936,7 +965,8 @@ fn test_cov_load_data_twice() {
 #[test]
 fn test_cov_load_data_twice_multikey() {
     let mut ini = SimpleIni::new(false, true, false).unwrap();
-    ini.load_data_twice("[s]\nkey=v1\nkey=v2\n", "[s]\nkey=v3\n").unwrap();
+    ini.load_data_twice("[s]\nkey=v1\nkey=v2\n", "[s]\nkey=v3\n")
+        .unwrap();
     let vals = ini.get_all_values("s", "key").unwrap();
     assert_eq!(vals.len(), 3);
 }
@@ -963,7 +993,8 @@ fn test_cov_load_file_mem_empty() {
 #[cfg(feature = "iostream")]
 fn test_cov_load_istream_twice() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_istream_twice("[s1]\nk=v\n", "[s2]\nk=v\n").unwrap();
+    ini.load_istream_twice("[s1]\nk=v\n", "[s2]\nk=v\n")
+        .unwrap();
     assert!(ini.section_exists("s1"));
     assert!(ini.section_exists("s2"));
 }
@@ -982,7 +1013,8 @@ fn test_cov_load_file_mem_bom() {
 #[test]
 fn test_cov_load_data_twice_many_sections() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data_twice("[s1]\nk=v\n[s2]\nk=v\n", "[s3]\nk=v\n[s4]\nk=v\n").unwrap();
+    ini.load_data_twice("[s1]\nk=v\n[s2]\nk=v\n", "[s3]\nk=v\n[s4]\nk=v\n")
+        .unwrap();
     let sections = ini.get_all_sections().unwrap();
     assert!(sections.contains(&"s3".to_string()));
     assert!(sections.contains(&"s4".to_string()));
@@ -1003,10 +1035,10 @@ fn test_cov_load_file_mem_large() {
     assert_eq!(ini.get_all_sections().unwrap().len(), 30);
 }
 
-
 fn test_cov_set_global_key() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("", Some("globalkey"), Some("globalval")).unwrap();
+    ini.set_value("", Some("globalkey"), Some("globalval"))
+        .unwrap();
     assert_eq!(ini.get_value("", "globalkey").unwrap().0, "globalval");
 }
 
@@ -1048,7 +1080,8 @@ fn test_cov_set_unicode_ignored() {
 #[test]
 fn test_cov_load_mixed_content() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[s]\nk=v\n;c\n#d\n  \ntext\nk2=v2\n[e]\n[f]\nk3=v3\nk4=v4\nk5=v5\n").unwrap();
+    ini.load_data("[s]\nk=v\n;c\n#d\n  \ntext\nk2=v2\n[e]\n[f]\nk3=v3\nk4=v4\nk5=v5\n")
+        .unwrap();
     assert_eq!(ini.get_section_size("f").unwrap(), 3);
 }
 
@@ -1084,7 +1117,9 @@ fn test_cov_double_invalid_default() {
 fn test_cov_writer_large_output() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     let mut d = String::from("[B]\n");
-    for i in 0..60 { d.push_str(&format!("k{i}=v{i}\n")); }
+    for i in 0..60 {
+        d.push_str(&format!("k{i}=v{i}\n"));
+    }
     ini.load_data(&d).unwrap();
     let out = ini.save_output_writer(false).unwrap();
     assert!(out.lines().count() > 60);
@@ -1101,7 +1136,8 @@ fn test_cov_load_twice_merge() {
 #[test]
 fn test_cov_special_value_chars() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[s]\nk=v with spaces\nk2=!@#$\nk3=tab\tx\n").unwrap();
+    ini.load_data("[s]\nk=v with spaces\nk2=!@#$\nk3=tab\tx\n")
+        .unwrap();
     assert_eq!(ini.get_value("s", "k").unwrap().0, "v with spaces");
 }
 

@@ -1,7 +1,7 @@
 // tests/translated_cases/tests/ts_noconvert_translated.rs
 // Translated from legacy test file: tests/ts_noconvert.cpp
 
-use simpleini_sys::{SimpleIni, SimpleIniError};
+use simpleini_rs::{SimpleIni, SimpleIniError};
 
 // Source: tests/ts_noconvert.cpp:19-22
 // Translated from gtest: TestNoConvert.TestSectionAKeyAValA
@@ -9,10 +9,15 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavala() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("section1", "key1").map(|(v,_)| v).unwrap_or(""), "value1");
+    assert_eq!(
+        ini.get_value("section1", "key1")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "value1"
+    );
     Ok(())
 }
 
@@ -22,10 +27,15 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavala() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavalu() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("section2", "test2").map(|(v,_)| v).unwrap_or(""), "テスト2");
+    assert_eq!(
+        ini.get_value("section2", "test2")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "テスト2"
+    );
     Ok(())
 }
 
@@ -35,10 +45,15 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionakeyavalu() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvala() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("section2", "テスト").map(|(v,_)| v).unwrap_or(""), "test");
+    assert_eq!(
+        ini.get_value("section2", "テスト")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "test"
+    );
     Ok(())
 }
 
@@ -48,10 +63,15 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvala() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvalu() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("section2", "テスト2").map(|(v,_)| v).unwrap_or(""), "テスト二");
+    assert_eq!(
+        ini.get_value("section2", "テスト2")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "テスト二"
+    );
     Ok(())
 }
 
@@ -61,10 +81,13 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionakeyuvalu() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavala() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("検査", "key2").map(|(v,_)| v).unwrap_or(""), "value2");
+    assert_eq!(
+        ini.get_value("検査", "key2").map(|(v, _)| v).unwrap_or(""),
+        "value2"
+    );
     Ok(())
 }
 
@@ -74,10 +97,13 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavala() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavalu() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("検査", "test2").map(|(v,_)| v).unwrap_or(""), "テスト2");
+    assert_eq!(
+        ini.get_value("検査", "test2").map(|(v, _)| v).unwrap_or(""),
+        "テスト2"
+    );
     Ok(())
 }
 
@@ -87,10 +113,15 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionukeyavalu() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyuvala() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("検査", "テスト").map(|(v,_)| v).unwrap_or(""), "test");
+    assert_eq!(
+        ini.get_value("検査", "テスト")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "test"
+    );
     Ok(())
 }
 
@@ -100,9 +131,14 @@ fn test_translate_ts_noconvert_testnoconvert_testsectionukeyuvala() -> Result<()
 #[test]
 fn test_translate_ts_noconvert_testnoconvert_testsectionukeyuvalu() -> Result<(), SimpleIniError> {
     // C++: ini.LoadFile("tests.ini") -> ASSERT_EQ in SetUp; GetValue -> ASSERT_STREQ
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.load_file("../simpleini/tests/tests.ini")?;
-    assert_eq!(ini.get_value("検査", "テスト2").map(|(v,_)| v).unwrap_or(""), "テスト二");
+    assert_eq!(
+        ini.get_value("検査", "テスト2")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "テスト二"
+    );
     Ok(())
 }

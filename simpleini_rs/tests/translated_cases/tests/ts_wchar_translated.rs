@@ -2,11 +2,12 @@
 // Translated from legacy test file: tests/ts-wchar.cpp
 // Requires: convert-generic feature (enables CSimpleIniW via SI_CONVERT_GENERIC)
 
-use simpleini_sys::SimpleIniW;
+use simpleini_rs::SimpleIniW;
 
 fn load_tests_ini() -> SimpleIniW {
     let mut ini = SimpleIniW::new(true, false, false).expect("create SimpleIniW");
-    ini.load_file("../simpleini/tests/tests.ini").expect("load_file tests.ini");
+    ini.load_file("../simpleini/tests/tests.ini")
+        .expect("load_file tests.ini");
     ini
 }
 

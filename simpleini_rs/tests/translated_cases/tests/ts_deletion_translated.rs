@@ -1,7 +1,7 @@
 // tests/translated_cases/tests/ts_deletion_translated.rs
 // Translated from legacy test file: tests/ts_deletion.cpp
 
-use simpleini_sys::{SimpleIni, SimpleIniError};
+use simpleini_rs::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: TestDeletion.TestDeleteSection
 // Source: tests/ts_deletion.cpp:15-37
@@ -9,11 +9,11 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletesection() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.section_exists("section1"));
@@ -30,11 +30,11 @@ fn test_translate_ts_deletion_testdeletion_testdeletesection() -> Result<(), Sim
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletekey() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.key_exists("section", "key2"));
@@ -51,13 +51,14 @@ fn test_translate_ts_deletion_testdeletion_testdeletekey() -> Result<(), SimpleI
 // Source: tests/ts_deletion.cpp:64-79
 // Assertion Count: 4
 #[test]
-fn test_translate_ts_deletion_testdeletion_testdeletekeyremoveempty() -> Result<(), SimpleIniError> {
+fn test_translate_ts_deletion_testdeletion_testdeletekeyremoveempty() -> Result<(), SimpleIniError>
+{
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section]\nkey1 = value1\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.section_exists("section"));
@@ -72,11 +73,11 @@ fn test_translate_ts_deletion_testdeletion_testdeletekeyremoveempty() -> Result<
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletekeykeepempty() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section]\nkey1 = value1\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.delete("section", Some("key1"), false));
@@ -91,11 +92,11 @@ fn test_translate_ts_deletion_testdeletion_testdeletekeykeepempty() -> Result<()
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletemissing() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section]\nkey = value\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(!ini.delete("section", Some("missing"), false));
@@ -109,12 +110,12 @@ fn test_translate_ts_deletion_testdeletion_testdeletemissing() -> Result<(), Sim
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletevaluemultikey() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
 
     let input = "[section]\nkey = value1\nkey = value2\nkey = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     let values = ini.get_all_values("section", "key")?;
@@ -133,12 +134,12 @@ fn test_translate_ts_deletion_testdeletion_testdeletevaluemultikey() -> Result<(
 // Assertion Count: 3
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletevaluenull() -> Result<(), SimpleIniError> {
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
 
     let input = "[section]\nkey = value1\nkey = value2\nkey = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     // Delete all values for key (C++: DeleteValue with nullptr → same as Delete the key)
@@ -151,14 +152,15 @@ fn test_translate_ts_deletion_testdeletion_testdeletevaluenull() -> Result<(), S
 // Source: tests/ts_deletion.cpp:169-184
 // Assertion Count: 3
 #[test]
-fn test_translate_ts_deletion_testdeletion_testdeletevalueremoveempty() -> Result<(), SimpleIniError> {
+fn test_translate_ts_deletion_testdeletion_testdeletevalueremoveempty() -> Result<(), SimpleIniError>
+{
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
 
     let input = "[section]\nkey = value1\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.delete_value("section", "key", "value1", true));
@@ -172,12 +174,12 @@ fn test_translate_ts_deletion_testdeletion_testdeletevalueremoveempty() -> Resul
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeletevaluemissing() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
 
     let input = "[section]\nkey = value1\nkey = value2\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(!ini.delete_value("section", "key", "value3", false));
@@ -192,11 +194,11 @@ fn test_translate_ts_deletion_testdeletion_testdeletevaluemissing() -> Result<()
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeleteallkeys() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section]\nkey1 = value1\nkey2 = value2\nkey3 = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert_eq!(ini.get_section_size("section")?, 3);
@@ -214,22 +216,28 @@ fn test_translate_ts_deletion_testdeletion_testdeleteallkeys() -> Result<(), Sim
 // Source: tests/ts_deletion.cpp:232-256
 // Assertion Count: 6
 #[test]
-fn test_translate_ts_deletion_testdeletion_testdeletepreservesothers() -> Result<(), SimpleIniError> {
+fn test_translate_ts_deletion_testdeletion_testdeletepreservesothers() -> Result<(), SimpleIniError>
+{
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
-    let input = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\nkey4 = value4\n";
-    let _result  = ini.load_data(input);
+    let input =
+        "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\nkey4 = value4\n";
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     ini.delete("section1", Some("key1"), false);
     assert!(ini.key_exists("section1", "key2"));
-    let (v, _) = ini.get_value("section1", "key2").expect("key2 should exist");
+    let (v, _) = ini
+        .get_value("section1", "key2")
+        .expect("key2 should exist");
     assert_eq!(v, "value2");
     assert!(ini.key_exists("section2", "key3"));
     assert!(ini.key_exists("section2", "key4"));
-    let (v, _) = ini.get_value("section2", "key3").expect("key3 should exist");
+    let (v, _) = ini
+        .get_value("section2", "key3")
+        .expect("key3 should exist");
     assert_eq!(v, "value3");
     Ok(())
 }
@@ -240,18 +248,18 @@ fn test_translate_ts_deletion_testdeletion_testdeletepreservesothers() -> Result
 #[test]
 fn test_translate_ts_deletion_testdeletion_testdeleteroundtrip() -> Result<(), SimpleIniError> {
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     let input = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey3 = value3\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     ini.delete("section1", Some("key1"), false);
 
-    let output  = ini.save_string(false)?;
+    let output = ini.save_string(false)?;
 
-    let mut ini2 = simpleini_sys::SimpleIni::new(false, false, false)?;
+    let mut ini2 = SimpleIni::new(false, false, false)?;
     ini2.set_unicode(true).unwrap();
     let _ret = ini2.load_data(&output);
 
@@ -265,14 +273,15 @@ fn test_translate_ts_deletion_testdeletion_testdeleteroundtrip() -> Result<(), S
 // Source: tests/ts_deletion.cpp:288-319
 // Assertion Count: 6
 #[test]
-fn test_translate_ts_deletion_testdeletion_testdeletevalueexactmatch() -> Result<(), SimpleIniError> {
+fn test_translate_ts_deletion_testdeletion_testdeletevalueexactmatch() -> Result<(), SimpleIniError>
+{
     // C++ translation
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
 
     let input = "[section]\nkey = value\nkey = value123\nkey = 123value\n";
-    let _result  = ini.load_data(input);
+    let _result = ini.load_data(input);
     assert!(matches!(_result, Ok(_)));
 
     assert!(ini.delete_value("section", "key", "value", false));

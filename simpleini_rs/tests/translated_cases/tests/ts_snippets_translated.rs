@@ -1,7 +1,7 @@
 // tests/translated_cases/ts_snippets_translated.rs
 // Translated from legacy test file: tests/ts_snippets.cpp
 
-use simpleini_sys::{SimpleIni, SimpleIniError};
+use simpleini_rs::{SimpleIni, SimpleIniError};
 
 // Translated from gtest: TestSnippets.TestSimple
 // Source: tests/ts_snippets.cpp:6-25
@@ -10,7 +10,7 @@ use simpleini_sys::{SimpleIni, SimpleIniError};
 fn test_translate_ts_snippets_testsnippets_testsimple() -> Result<(), SimpleIniError> {
     // CSimpleIniA ini;
     // ini.SetUnicode();
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
 
     // SI_SimpleIniError rc = ini.LoadFile("example.ini");
@@ -19,14 +19,18 @@ fn test_translate_ts_snippets_testsnippets_testsimple() -> Result<(), SimpleIniE
 
     // pv = ini.GetValue("section", "key", "default");
     // ASSERT_STREQ(pv, "value");
-    let pv = ini.get_value("section", "key").map_or("default", |(v, _)| v);
+    let pv = ini
+        .get_value("section", "key")
+        .map_or("default", |(v, _)| v);
     assert_eq!(pv, "value");
 
     // ini.SetValue("section", "key", "newvalue");
     // pv = ini.GetValue("section", "key", "default");
     // ASSERT_STREQ(pv, "newvalue");
     ini.set_value("section", Some("key"), Some("newvalue"))?;
-    let pv = ini.get_value("section", "key").map_or("default", |(v, _)| v);
+    let pv = ini
+        .get_value("section", "key")
+        .map_or("default", |(v, _)| v);
     assert_eq!(pv, "newvalue");
 
     Ok(())
@@ -40,7 +44,7 @@ fn test_translate_ts_snippets_testsnippets_testloadfile() -> Result<(), SimpleIn
     // CSimpleIniA ini;
     // SI_SimpleIniError rc = ini.LoadFile("example.ini");
     // ASSERT_EQ(rc, SI_OK);
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     let _ret = ini.load_file("../simpleini/tests/example.ini");
     Ok(())
 }
@@ -55,8 +59,8 @@ fn test_translate_ts_snippets_testsnippets_testloadstring() -> Result<(), Simple
     // SI_SimpleIniError rc = ini.LoadData(example);
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section]\nkey = value\n";
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-    let _result  = ini.load_data(example);
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
+    let _result = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     Ok(())
@@ -72,8 +76,8 @@ fn test_translate_ts_snippets_testsnippets_testsectionsandkeys() -> Result<(), S
     // SI_SimpleIniError rc = ini.LoadData(example);
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\n[section3]\n";
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
-    let _result  = ini.load_data(example);
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
+    let _result = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // ini.GetAllSections(sections);
@@ -103,9 +107,10 @@ fn test_translate_ts_snippets_testsnippets_testgettingvalues() -> Result<(), Sim
     // CSimpleIniA ini(utf8, multiKey);
     // SI_SimpleIniError rc = ini.LoadData(example);
     // ASSERT_EQ(rc, SI_OK);
-    let example = "[section1]\nkey1 = value1\nkey2 = value2.1\nkey2 = value2.2\n\n[section2]\n[section3]\n";
-    let mut ini = simpleini_sys::SimpleIni::new(true, true, false).unwrap();
-    let _result  = ini.load_data(example);
+    let example =
+        "[section1]\nkey1 = value1\nkey2 = value2.1\nkey2 = value2.2\n\n[section2]\n[section3]\n";
+    let mut ini = SimpleIni::new(true, true, false).unwrap();
+    let _result = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // pv = ini.GetValue("section1", "key99");
@@ -114,7 +119,12 @@ fn test_translate_ts_snippets_testsnippets_testgettingvalues() -> Result<(), Sim
 
     // pv = ini.GetValue("section1", "key1");
     // ASSERT_STREQ(pv, "value1");
-    assert_eq!(ini.get_value("section1", "key1").map(|(v, _)| v).unwrap_or(""), "value1");
+    assert_eq!(
+        ini.get_value("section1", "key1")
+            .map(|(v, _)| v)
+            .unwrap_or(""),
+        "value1"
+    );
 
     // pv = ini.GetValue("section1", "key1", nullptr, &hasMulti);
     // ASSERT_STREQ(pv, "value1"); ASSERT_EQ(hasMulti, false);
@@ -147,11 +157,11 @@ fn test_translate_ts_snippets_testsnippets_testexists() -> Result<(), SimpleIniE
     // SI_SimpleIniError rc = ini.LoadData(example);
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2.1\nkey2 = value2.2\n\n[section2]\nkey1\nkey2\n[section3]\n";
-    let mut ini = simpleini_sys::SimpleIni::new(false, false, false).unwrap();
+    let mut ini = SimpleIni::new(false, false, false).unwrap();
     ini.set_unicode(true).unwrap();
     ini.set_multi_key(true).unwrap();
     ini.set_allow_key_only(true).unwrap();
-    let _result  = ini.load_data(example);
+    let _result = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // EXPECT_FALSE(ini.SectionExists(""));
@@ -190,8 +200,8 @@ fn test_translate_ts_snippets_testsnippets_testdeletingdata() -> Result<(), Simp
     // SI_SimpleIniError rc = ini.LoadData(example);
     // ASSERT_EQ(rc, SI_OK);
     let example = "[section1]\nkey1 = value1\nkey2 = value2\n\n[section2]\nkey1 = value1\nkey2 = value2\n\n[section3]\n";
-    let mut ini = simpleini_sys::SimpleIni::new(true, false, false).unwrap();
-    let _result  = ini.load_data(example);
+    let mut ini = SimpleIni::new(true, false, false).unwrap();
+    let _result = ini.load_data(example);
     assert!(matches!(_result, Ok(_)));
 
     // done = ini.Delete("section1", "key1", deleteSectionIfEmpty=true);
@@ -224,10 +234,10 @@ fn test_translate_ts_snippets_testsnippets_testdeletingdata() -> Result<(), Simp
 fn test_translate_ts_snippets_testsnippets_testsavingdata() -> Result<(), SimpleIniError> {
     // bool utf8 = true;
     // CSimpleIniA ini(utf8);
-    let ini = simpleini_sys::SimpleIni::new(true, false, false)?;
+    let ini = SimpleIni::new(true, false, false)?;
 
     // ini.Save(data); ASSERT_EQ(rc, SI_OK);
-let _data = ini.save_string(false)?;
+    let _data = ini.save_string(false)?;
 
     // ini.SaveFile("example2.ini"); ASSERT_EQ(rc, SI_OK);
     let _ret = ini.save_file("/tmp/simpleini_translate_example2.ini", false);
@@ -241,7 +251,7 @@ let _data = ini.save_string(false)?;
 // Assertion Count: 7
 #[test]
 fn test_translate_ts_snippets_testsnippets_testmodifyingdata() -> Result<(), SimpleIniError> {
-    let mut ini = simpleini_sys::SimpleIni::new(true, false, false).unwrap();
+    let mut ini = SimpleIni::new(true, false, false).unwrap();
     // SetValue("section1", nullptr, nullptr); ASSERT_EQ(rc, SI_INSERTED)
     let result = ini.set_value_rc("section1", None, None);
     assert_eq!(result?, SimpleIniError::INSERTED);
@@ -249,16 +259,26 @@ fn test_translate_ts_snippets_testsnippets_testmodifyingdata() -> Result<(), Sim
     let result = ini.set_value_rc("section1", None, None);
     assert_eq!(result?, SimpleIniError::UPDATED);
     // GetValue("section2", "key1", "default-value"); ASSERT_STREQ(pv, "default-value")
-    assert_eq!(ini.get_value("section2", "key1").map_or("default-value", |(v,_)| v), "default-value");
+    assert_eq!(
+        ini.get_value("section2", "key1")
+            .map_or("default-value", |(v, _)| v),
+        "default-value"
+    );
     // SetValue("section2", "key1", "value1"); ASSERT_EQ(rc, SI_INSERTED)
     let ret = ini.set_value_rc("section2", Some("key1"), Some("value1"))?;
     assert_eq!(ret, SimpleIniError::INSERTED);
     // GetValue("section2", "key1", nullptr); ASSERT_STREQ(pv, "value1")
-    assert_eq!(ini.get_value("section2", "key1").map_or("", |(v,_)| v), "value1");
+    assert_eq!(
+        ini.get_value("section2", "key1").map_or("", |(v, _)| v),
+        "value1"
+    );
     // SetValue("section2", "key1", "value2"); ASSERT_EQ(rc, SI_UPDATED)
     let ret = ini.set_value_rc("section2", Some("key1"), Some("value2"))?;
     assert_eq!(ret, SimpleIniError::UPDATED);
     // GetValue("section2", "key1", nullptr); ASSERT_STREQ(pv, "value2")
-    assert_eq!(ini.get_value("section2", "key1").map_or("", |(v,_)| v), "value2");
+    assert_eq!(
+        ini.get_value("section2", "key1").map_or("", |(v, _)| v),
+        "value2"
+    );
     Ok(())
 }

@@ -1,6 +1,6 @@
 // tests/spec_cases/simpleini_spec.rs
 // Spec-driven test for specs/SimpleIni.spec.md.
-use simpleini_sys::SimpleIni;
+use simpleini_rs::{SimpleIni, SimpleIniError};
 // Trace: SimpleIni.h:Reset, tests/ts-snippets.cpp:TestSnippets.TestSimple
 // Spec: Reset 重置全部数据#重置后为空
 // - **GIVEN** 实例已加载包含多个 section 和 key 的 INI 数据
@@ -58,7 +58,7 @@ fn test_simpleini_scenario_2() {
 fn test_simpleini_scenario_3() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
     let err = ini.load_file("/nonexistent_path_test.ini").unwrap_err();
-    assert_eq!(err.code, simpleini_sys::SimpleIniError::FAIL);
+    assert_eq!(err.code, SimpleIniError::FAIL);
 }
 // Trace: SimpleIni.h:LoadData, tests/ts-snippets.cpp:TestSnippets.TestLoadString
 // Spec: LoadData-string 从 std::string 加载#字符串加载
@@ -120,7 +120,8 @@ fn test_simpleini_scenario_7() {
 #[test]
 fn test_simpleini_section() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[section1]\na=1\n[section2]\nb=2\n[section3]\nc=3\n").unwrap();
+    ini.load_data("[section1]\na=1\n[section2]\nb=2\n[section3]\nc=3\n")
+        .unwrap();
     let secs = ini.get_all_sections().unwrap();
     assert_eq!(secs.len(), 3);
     assert!(secs.iter().any(|s| s == "section1"));
@@ -185,7 +186,10 @@ fn test_simpleini_section_5() {
     let ini = SimpleIni::new(false, false, false).unwrap();
     let result = ini.get_section_size("missing");
     assert!(result.is_err());
-    assert_eq!(result.unwrap_err().code, simpleini_sys::SimpleIniError::FAIL);
+    assert_eq!(
+        result.unwrap_err().code,
+        SimpleIniError::FAIL
+    );
 }
 // Trace: SimpleIni.h:SectionExists, tests/ts-sections.cpp:TestSections.TestSectionExists
 // Spec: SectionExists 检查 section 存在性#存在 section
@@ -345,7 +349,8 @@ fn test_simpleini_scenario_14() {
 #[test]
 fn test_simpleini_scenario_15() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("section", Some("key"), Some("value")).unwrap();
+    ini.set_value("section", Some("key"), Some("value"))
+        .unwrap();
     let (val, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(val, "value");
 }
@@ -419,7 +424,8 @@ fn test_simpleini_section_8() {
 #[test]
 fn test_simpleini_key_4() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.load_data("[section]\nkey1=v1\nkey2=v2\nkey3=v3\n").unwrap();
+    ini.load_data("[section]\nkey1=v1\nkey2=v2\nkey3=v3\n")
+        .unwrap();
     assert!(ini.delete("section", Some("key2"), false));
     assert!(!ini.key_exists("section", "key2"));
     assert!(ini.key_exists("section", "key1"));
@@ -458,7 +464,8 @@ fn test_simpleini_section_10() {
 #[test]
 fn test_simpleini_scenario_19() {
     let mut ini = SimpleIni::new(false, false, false).unwrap();
-    ini.set_value("Section", Some("Key"), Some("value")).unwrap();
+    ini.set_value("Section", Some("Key"), Some("value"))
+        .unwrap();
     let (v1, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(v1, "value");
     let (v2, _) = ini.get_value("SECTION", "KEY").unwrap();
@@ -546,7 +553,8 @@ fn test_simpleini_scenario_24() {
 #[test]
 fn test_simpleini_scenario_25() {
     let mut ini = SimpleIni::new(false, false, true).unwrap();
-    ini.load_data("[section]\nkey = <<<END\nLine1\nLine2\nEND\n").unwrap();
+    ini.load_data("[section]\nkey = <<<END\nLine1\nLine2\nEND\n")
+        .unwrap();
     let (val, _) = ini.get_value("section", "key").unwrap();
     assert_eq!(val, "Line1\nLine2");
 }
@@ -671,7 +679,8 @@ fn test_simpleini_section_11() {
 #[test]
 fn test_simpleini_scenario_34() {
     let mut ini = SimpleIni::new(false, true, false).unwrap();
-    ini.load_data("[section]\nkey=v1\nkey=v2\nkey=v3\n").unwrap();
+    ini.load_data("[section]\nkey=v1\nkey=v2\nkey=v3\n")
+        .unwrap();
     assert!(ini.delete_value("section", "key", "v2", false));
     let vals = ini.get_all_values("section", "key").unwrap();
     assert!(!vals.contains(&"v2".to_string()));
@@ -695,7 +704,7 @@ fn test_simpleini_scenario_35() {
 // - **THEN** MUST 展开为 `"\xEF\xBB\xBF"`
 #[test]
 fn test_simpleini_scenario_36() {
-    let sig = simpleini_sys::utf8_signature();
+    let sig = simpleini_rs::utf8_signature();
     assert_eq!(sig.as_bytes(), &[0xEF, 0xBB, 0xBF]);
 }
 // Trace: SimpleIni.h:CSimpleIniCaseA, tests/ts-casesensitivity.cpp:TestCaseSensitive.TestSectionCaseSensitive
@@ -705,7 +714,7 @@ fn test_simpleini_scenario_36() {
 // - **THEN** 查询 "Section" 和 "section" MUST 视为不同的 section
 #[test]
 fn test_simpleini_scenario_37() {
-    use simpleini_sys::SimpleIniCase;
+    use simpleini_rs::SimpleIniCase;
     let mut ini = SimpleIniCase::new(false, false, false).unwrap();
     ini.load_data("[Section]\nk=v\n[section]\nk=v\n").unwrap();
     assert!(ini.section_exists("Section"));
